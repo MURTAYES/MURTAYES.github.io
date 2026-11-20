@@ -257,6 +257,30 @@
        EVENT BINDINGS: Folder clicks, lean, ESC, backdrop, next project
        ----------------------------------------------------------------------- */
     folders.forEach((f, idx) => {
+      // Locked folder: hover physics work, but when clicked nothing comes up
+      if (f.hasAttribute("data-locked") && f.getAttribute("data-locked") === "true") {
+        f.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+        f.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        });
+        f.addEventListener("pointermove", (e) => {
+          const rect = f.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const norm = (e.clientX - rect.left) / rect.width;
+          const deg = ((norm - 0.5) * 6).toFixed(2);
+          f.style.setProperty("--folder-lean", deg + "deg");
+        });
+        f.addEventListener("pointerleave", () => {
+          f.style.setProperty("--folder-lean", "0deg");
+        });
+        return;
+      }
       const dossierIdx = f.getAttribute("data-dossier-index") !== null
         ? parseInt(f.getAttribute("data-dossier-index"), 10)
         : idx;
