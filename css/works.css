@@ -168,7 +168,7 @@
   border-radius: 16px;
   padding: 0;
   display: block;
-  cursor: default;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   font-family: inherit;
   align-self: start;
@@ -432,4 +432,164 @@
     transition: none !important;
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   GENIE LAYER: STRIP DECOMPOSITION (Apple macOS Genie Animation)
+   ========================================================================== */
+.genie {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   FULLSCREEN BACKDROP & MODAL WINDOW (.win / .project-modal)
+   ========================================================================== */
+.dossier-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 10, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 99998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dossier-backdrop.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.win,
+.project-modal {
+  position: fixed;
+  left: var(--wx, 50%);
+  top: var(--wy, 50%);
+  width: var(--ww, min(840px, 92vw));
+  height: var(--wh, 88vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--sc-surface, #F5F5F3);
+  color: var(--sc-ink, #0A0A0A);
+  border: 1px solid var(--line, rgba(10,10,10,0.14));
+  box-shadow: 0 34px 90px -12px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.08);
+  z-index: 99999;
+  box-sizing: border-box;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.win[hidden],
+.project-modal[hidden] {
+  display: none !important;
+}
+
+.win.settled,
+.project-modal.settled,
+.project-modal[open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.win .bar {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 18px;
+  background: var(--surface-strong, #f3f1ec);
+  border-bottom: 1px solid var(--line, rgba(10,10,10,0.14));
+  box-sizing: border-box;
+}
+
+.win .dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.win .dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.win .dot.r { background: #ff5f57; }
+.win .dot.y { background: #febc2e; }
+.win .dot.g { background: #28c840; }
+
+.win .dot.r:hover::after {
+  content: "✕";
+  font-size: 8px;
+  color: rgba(0,0,0,0.7);
+}
+
+.win .ttl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sc-ink-soft, #6B6B6B);
+  pointer-events: none;
+}
+
+.win-close-btn {
+  background: transparent;
+  border: 1px solid var(--line, rgba(10,10,10,0.14));
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sc-ink-soft, #6B6B6B);
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.win-close-btn:hover {
+  background: var(--sc-ink, #0A0A0A);
+  color: var(--sc-canvas, #FFFFFF);
+  border-color: var(--sc-ink, #0A0A0A);
+}
+
+.win .doc {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  box-sizing: border-box;
 }

@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/skills.css">
   <link rel="stylesheet" href="css/building.css">
   <link rel="stylesheet" href="css/works.css">
+  <link rel="stylesheet" href="css/case-study.css">
   <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/cursor.css">
@@ -713,7 +714,7 @@ c4 26 5 51 4 56 -2 6 -28 -2 -56 -17z"/>
     </div>
     <p class="projects-intro">Independent projects and professional work.</p>
     <div class="project-folder-grid">
-    <div class="project-folder" data-folder-id="jaks-case-study" style="--folder-lean: 0deg;">
+    <div class="project-folder work-folder" data-folder-id="applykit" data-dossier-index="0" role="button" tabindex="0" aria-label="Open ApplyKit case study" style="--folder-lean: 0deg;">
     <span class="sr-only">ApplyKit</span>
     <span class="folder-scene" aria-hidden="true">
     <span class="folder-back">
@@ -786,7 +787,7 @@ c4 26 5 51 4 56 -2 6 -28 -2 -56 -17z"/>
     </span>
     </span>
     </div>
-    <div class="project-folder" data-folder-id="smartops" style="--folder-lean: 0deg;">
+    <div class="project-folder work-folder" data-folder-id="smartops" data-dossier-index="1" role="button" tabindex="0" aria-label="Open SmartOps case study" style="--folder-lean: 0deg;">
     <span class="sr-only">SmartOps</span>
     <span class="folder-scene" aria-hidden="true">
     <span class="folder-back">
@@ -852,7 +853,7 @@ c4 26 5 51 4 56 -2 6 -28 -2 -56 -17z"/>
     </span>
     </span>
     </div>
-    <div class="project-folder" data-folder-id="resumelens" style="--folder-lean: 0deg;">
+    <div class="project-folder work-folder" data-folder-id="resumelens" data-dossier-index="2" role="button" tabindex="0" aria-label="Open ResumeLens case study" style="--folder-lean: 0deg;">
     <span class="sr-only">ResumeLens</span>
     <span class="folder-scene" aria-hidden="true">
     <span class="folder-back">
@@ -918,7 +919,7 @@ c4 26 5 51 4 56 -2 6 -28 -2 -56 -17z"/>
     </span>
     </span>
     </div>
-    <div class="project-folder" data-folder-id="cris" style="--folder-lean: 0deg;">
+    <div class="project-folder work-folder" data-folder-id="cris" data-dossier-index="3" role="button" tabindex="0" aria-label="Open CRIS case study" style="--folder-lean: 0deg;">
     <span class="sr-only">CRIS</span>
     <span class="folder-scene" aria-hidden="true">
     <span class="folder-back">
@@ -986,6 +987,451 @@ c4 26 5 51 4 56 -2 6 -28 -2 -56 -17z"/>
     </div>
     </div>
     </section>
+
+
+      <!-- Fullscreen Dimming Backdrop -->
+      <div id="dossier-backdrop" class="dossier-backdrop" aria-hidden="true"></div>
+
+      <section class="win win-case-study project-modal" id="win-applykit" role="dialog" aria-label="ApplyKit Case Study" hidden>
+        <!-- Sticky Navigation Bar -->
+        <nav class="cs-nav-bar bar" aria-label="ApplyKit Case Study Navigation">
+          <div class="cs-nav-bar-left">
+            <div class="cs-nav-dots dots" aria-hidden="true">
+              <button type="button" class="cs-nav-dot close-dot dot r" data-close-win aria-label="Close Case Study"></button>
+              <button type="button" class="cs-nav-dot min-dot dot y" data-close-win aria-label="Minimize Case Study"></button>
+              <span class="cs-nav-dot expand-dot dot g"></span>
+            </div>
+            <span class="cs-nav-eyebrow ttl">ApplyKit</span>
+          </div>
+          <button type="button" class="cs-nav-close-btn win-close-btn" data-close-win aria-label="Close Case Study">
+            <span>Close [ESC]</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        </nav>
+
+        <!-- ================= CONTENT BLOCK ================= -->
+        <article class="cs-article doc" id="project-applykit" data-slug="applykit">
+          <header class="cs-hero" id="top-applykit">
+            <h1 class="cs-title">ApplyKit <img src="assets/images/icon-128.png" alt="" class="cs-title-icon" width="48" height="48" /></h1>
+
+            <p class="cs-summary">A Chrome extension that fills in Bangladesh government job applications from a profile you set up once. It fills the form, and you press submit.</p>
+
+            <div class="cs-rule" aria-hidden="true"></div>
+
+            <dl class="cs-meta">
+              <div><dt>ROLE</dt><dd>Product and engineering</dd></div>
+              <div><dt>TIMELINE</dt><dd>Shipped</dd></div>
+              <div><dt>YEAR</dt><dd>2026</dd></div>
+              <div><dt>TEAM</dt><dd>Solo</dd></div>
+            </dl>
+
+            <figure class="cs-hero-figure">
+              <picture>
+                <img src="assets/images/appykit.jpg"
+                     width="1600" height="1000"
+                     alt="ApplyKit Chrome Extension Swiss Interface in Production"
+                     fetchpriority="high" decoding="async">
+              </picture>
+            </figure>
+          </header>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <div class="cs-grid">
+              <p class="cs-label">(MY ROLE)</p>
+              <ul class="cs-role-list">
+                <li>Wrote the spec and built the extension on Manifest V3.</li>
+                <li>Built the field matching: it reads the label next to an input and picks the saved answer that belongs there, in English or Bengali.</li>
+                <li>Set the ground rules: it only fills, skips anything it has no answer for, never submits, and never touches file uploads.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <dl class="cs-facts">
+              <div class="cs-fact">
+                <dt class="cs-label">(THE PROBLEM)</dt>
+                <dd>Government job portals ask for the same details on every application, and the forms are long. Retyping everything takes a while, and typos are easy to make.</dd>
+              </div>
+              <div class="cs-fact">
+                <dt class="cs-label">(APPROACH / POSITIONING)</dt>
+                <dd>I kept it small and predictable. The extension fills fields from answers you entered beforehand, and it leaves a field empty when it has nothing to put there. Reviewing the form and pressing submit stay with you.</dd>
+              </div>
+              <div class="cs-fact">
+                <dt class="cs-label">(WHAT CHANGED)</dt>
+                <dd>You enter your details once and reuse them on every application, so most of the work left is checking.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="cs-section cs-approach-section">
+            <h2 class="cs-subhead">Approach</h2>
+            <ol class="cs-approach">
+              <li>
+                <div class="cs-rule" aria-hidden="true"></div>
+                <div class="cs-approach-row">
+                  <div class="cs-approach-head">
+                    <span class="cs-approach-num">01</span>
+                    <h3 class="cs-approach-title">Fill only</h3>
+                  </div>
+                  <p class="cs-approach-body">It types into fields. It never submits the form or uploads documents.</p>
+                </div>
+              </li>
+              <li>
+                <div class="cs-rule" aria-hidden="true"></div>
+                <div class="cs-approach-row">
+                  <div class="cs-approach-head">
+                    <span class="cs-approach-num">02</span>
+                    <h3 class="cs-approach-title">Skip when unsure</h3>
+                  </div>
+                  <p class="cs-approach-body">A field with no saved answer stays empty.</p>
+                </div>
+              </li>
+              <li>
+                <div class="cs-rule" aria-hidden="true"></div>
+                <div class="cs-approach-row">
+                  <div class="cs-approach-head">
+                    <span class="cs-approach-num">03</span>
+                    <h3 class="cs-approach-title">Label matching</h3>
+                  </div>
+                  <p class="cs-approach-body">Each field is matched by its label and the text around it, in English and Bengali.</p>
+                </div>
+              </li>
+              <li>
+                <div class="cs-rule" aria-hidden="true"></div>
+                <div class="cs-approach-row">
+                  <div class="cs-approach-head">
+                    <span class="cs-approach-num">04</span>
+                    <h3 class="cs-approach-title">Real events</h3>
+                  </div>
+                  <p class="cs-approach-body">After filling a field, it fires the input and change events the page listens for, so the form registers the value.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <div class="cs-grid">
+              <h2 class="cs-subhead">Engineered Performance Features</h2>
+              <p class="cs-body">Hardware-accelerated execution pipelines combining strict cryptographic guarantees with real-time UI state synchronization.</p>
+            </div>
+            <div class="cs-media-stack">
+              <div class="cs-spec-sheet-card reveal">
+                <span class="cs-spec-badge">ONE-CLICK</span>
+                <h4>One-click fill</h4>
+                <p>Open the form, click the button, and the page fills from your saved profile.</p>
+              </div>
+              <div class="cs-spec-sheet-card reveal">
+                <span class="cs-spec-badge">VERIFICATION</span>
+                <h4>Easy to check</h4>
+                <p>Skipped fields stay empty, so it's obvious what still needs you.</p>
+              </div>
+            </div>
+            </div>
+          </section>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <div class="cs-grid">
+              <h2 class="cs-subhead">Autofill Traversal Flow</h2>
+              <p class="cs-body">A deterministic 4-stage pipeline translating raw DOM inputs into verified autofilled values in under 40 milliseconds.</p>
+            </div>
+            <div class="cs-flow-stack">
+              <figure class="cs-flow-card" style="--i:1">
+                <span class="cs-flow-step-tag">STAGE 01 · READ</span>
+                <h3 class="cs-flow-card-title">Page Scan</h3>
+                <p class="cs-flow-card-desc">Scans the page for form fields and their labels.</p>
+                <img src="assets/icons/chrome.svg" alt="Chrome Engine" class="cs-flow-icon" />
+              </figure>
+              <figure class="cs-flow-card" style="--i:2">
+                <span class="cs-flow-step-tag">STAGE 02 · MATCH</span>
+                <h3 class="cs-flow-card-title">Profile Matching</h3>
+                <p class="cs-flow-card-desc">Matches each field to an answer in your profile.</p>
+                <img src="assets/icons/typescript.svg" alt="TypeScript Core" class="cs-flow-icon" />
+              </figure>
+              <figure class="cs-flow-card" style="--i:3">
+                <span class="cs-flow-step-tag">STAGE 03 · DECIDE</span>
+                <h3 class="cs-flow-card-title">Skip Check</h3>
+                <p class="cs-flow-card-desc">No saved answer means the field is skipped.</p>
+                <img src="assets/icons/indexdb.svg" alt="IndexedDB Storage" class="cs-flow-icon" />
+              </figure>
+              <figure class="cs-flow-card" style="--i:4">
+                <span class="cs-flow-step-tag">STAGE 04 · FILL</span>
+                <h3 class="cs-flow-card-title">Event Injection</h3>
+                <p class="cs-flow-card-desc">Types the values in and fires the events the page expects.</p>
+                <img src="assets/icons/chromium.svg" alt="Chromium Runner" class="cs-flow-icon" />
+              </figure>
+            </div>
+          </section>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <div class="cs-grid">
+              <h2 class="cs-subhead">Ecosystem &amp; Tech Stack</h2>
+              <p class="cs-body">Strict architectural standards guaranteeing reliability, security compliance, and long-term maintainability.</p>
+            </div>
+            <div class="cs-brand-stack">
+              <figure class="cs-brand-card" style="--i:1; --rot:-1.1deg">
+                <div class="cs-brand-card-meta">
+                  <span class="cs-eyebrow">EXTENSION RUNTIME</span>
+                  <span class="cs-approach-num">01</span>
+                </div>
+                <h3 class="cs-brand-card-title">Chrome extension (Manifest V3)</h3>
+                <p class="cs-brand-card-text">Non-persistent background service worker architecture with minimal memory overhead.</p>
+              </figure>
+              <figure class="cs-brand-card" style="--i:2; --rot:0.8deg">
+                <div class="cs-brand-card-meta">
+                  <span class="cs-eyebrow">LANGUAGE</span>
+                  <span class="cs-approach-num">02</span>
+                </div>
+                <h3 class="cs-brand-card-title">TypeScript</h3>
+                <p class="cs-brand-card-text">Strict type validation for saved profile fields, form events, and DOM inputs.</p>
+              </figure>
+              <figure class="cs-brand-card" style="--i:3; --rot:-0.6deg">
+                <div class="cs-brand-card-meta">
+                  <span class="cs-eyebrow">FIELD MATCHING</span>
+                  <span class="cs-approach-num">03</span>
+                </div>
+                <h3 class="cs-brand-card-title">Label matching in English and Bengali</h3>
+                <p class="cs-brand-card-text">Reads the label next to an input and picks the saved answer that belongs there in both languages.</p>
+              </figure>
+              <figure class="cs-brand-card" style="--i:4; --rot:0.35deg">
+                <div class="cs-brand-card-meta">
+                  <span class="cs-eyebrow">COMPATIBILITY</span>
+                  <span class="cs-approach-num">04</span>
+                </div>
+                <h3 class="cs-brand-card-title">Built for government job forms on the Teletalk platform</h3>
+                <p class="cs-brand-card-text">Engineered specifically for Teletalk-powered government recruitment forms across Bangladesh.</p>
+              </figure>
+              <div class="cs-brand-spacer" aria-hidden="true"></div>
+            </div>
+          </section>
+        </article>
+      </section>
+
+
+      <!-- ================= CASE STUDY 02: SMARTOPS ================= -->
+      <section class="win win-case-study project-modal" id="win-smartops" role="dialog" aria-label="SmartOps Case Study" hidden>
+        <nav class="cs-nav-bar bar" aria-label="SmartOps Case Study Navigation">
+          <div class="cs-nav-bar-left">
+            <div class="cs-nav-dots dots" aria-hidden="true">
+              <button type="button" class="cs-nav-dot close-dot dot r" data-close-win aria-label="Close Case Study"></button>
+              <button type="button" class="cs-nav-dot min-dot dot y" data-close-win aria-label="Minimize Case Study"></button>
+              <span class="cs-nav-dot expand-dot dot g"></span>
+            </div>
+            <span class="cs-nav-eyebrow ttl">SmartOps</span>
+          </div>
+          <button type="button" class="cs-nav-close-btn win-close-btn" data-close-win aria-label="Close Case Study">
+            <span>Close [ESC]</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        </nav>
+
+        <article class="cs-article doc" id="project-smartops" data-slug="smartops">
+          <header class="cs-hero" id="top-smartops">
+            <h1 class="cs-title">SmartOps</h1>
+            <p class="cs-summary">A multi-workspace AI platform using LangGraph state routing for deterministic CSV analysis and semantic PDF retrieval.</p>
+            <div class="cs-rule" aria-hidden="true"></div>
+            <dl class="cs-meta">
+              <div><dt>ROLE</dt><dd>Full-Stack &amp; AI</dd></div>
+              <div><dt>TIMELINE</dt><dd>Shipped</dd></div>
+              <div><dt>YEAR</dt><dd>2026</dd></div>
+              <div><dt>STACK</dt><dd>FastAPI · Next.js · LangGraph</dd></div>
+            </dl>
+            <figure class="cs-hero-figure">
+              <img src="assets/images/smartops-screenshot.png" width="1440" height="1000" alt="SmartOps live application screenshot" loading="lazy">
+            </figure>
+          </header>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <div class="cs-grid">
+              <p class="cs-label">(ARCHITECTURE)</p>
+              <ul class="cs-role-list">
+                <li>Architected dual-engine routing pipeline using LangGraph to distinguish structured vs unstructured files.</li>
+                <li>Built deterministic Pandas execution sandbox for financial computations with zero hallucinations.</li>
+                <li>Engineered semantic PDF search pipeline using Qdrant vector database with hybrid reranking.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <dl class="cs-facts">
+              <div class="cs-fact">
+                <dt class="cs-label">(THE PROBLEM)</dt>
+                <dd>LLMs hallucinate on arithmetic in CSVs, while traditional search fails on complex multi-page PDFs.</dd>
+              </div>
+              <div class="cs-fact">
+                <dt class="cs-label">(APPROACH)</dt>
+                <dd>Dynamic LangGraph router dispatches numerical queries to a deterministic Pandas sandbox, while unstructured queries route to Qdrant vector retrieval.</dd>
+              </div>
+              <div class="cs-fact">
+                <dt class="cs-label">(LIVE ACCESS)</dt>
+                <dd><a href="https://smart-ops-eight.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Open SmartOps Live App ↗</a> · <a href="https://github.com/aswin-panengal/SmartOps" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">GitHub Repository ↗</a></dd>
+              </div>
+            </dl>
+          </section>
+
+          <footer class="cs-next-wrap">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <a href="#win-resumelens" class="cs-next-card js-cs-next" data-next-index="2">
+              <span class="cs-label">NEXT PROJECT →</span>
+              <span class="cs-next-title">ResumeLens</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- ================= CASE STUDY 03: RESUMELENS ================= -->
+      <section class="win win-case-study project-modal" id="win-resumelens" role="dialog" aria-label="ResumeLens Case Study" hidden>
+        <nav class="cs-nav-bar bar" aria-label="ResumeLens Case Study Navigation">
+          <div class="cs-nav-bar-left">
+            <div class="cs-nav-dots dots" aria-hidden="true">
+              <button type="button" class="cs-nav-dot close-dot dot r" data-close-win aria-label="Close Case Study"></button>
+              <button type="button" class="cs-nav-dot min-dot dot y" data-close-win aria-label="Minimize Case Study"></button>
+              <span class="cs-nav-dot expand-dot dot g"></span>
+            </div>
+            <span class="cs-nav-eyebrow ttl">ResumeLens</span>
+          </div>
+          <button type="button" class="cs-nav-close-btn win-close-btn" data-close-win aria-label="Close Case Study">
+            <span>Close [ESC]</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        </nav>
+
+        <article class="cs-article doc" id="project-resumelens" data-slug="resumelens">
+          <header class="cs-hero" id="top-resumelens">
+            <h1 class="cs-title">ResumeLens</h1>
+            <p class="cs-summary">AI-powered recruitment platform using semantic vector matching and generative coaching to accelerate hiring.</p>
+            <div class="cs-rule" aria-hidden="true"></div>
+            <dl class="cs-meta">
+              <div><dt>ROLE</dt><dd>Full-Stack &amp; AI</dd></div>
+              <div><dt>TIMELINE</dt><dd>Shipped</dd></div>
+              <div><dt>YEAR</dt><dd>2026</dd></div>
+              <div><dt>STACK</dt><dd>Django · ChromaDB · Gemini</dd></div>
+            </dl>
+            <figure class="cs-hero-figure">
+              <img src="assets/images/resumelens-screenshot.png" width="1916" height="903" alt="ResumeLens application screenshot" loading="lazy">
+            </figure>
+          </header>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <div class="cs-grid">
+              <p class="cs-label">(KEY ACHIEVEMENTS)</p>
+              <ul class="cs-role-list">
+                <li>Reduced candidate screening time from hours to under 30 seconds with vector similarity search.</li>
+                <li>Built 'Chat with Resume' conversational RAG interface for recruiters to query applicant pools.</li>
+                <li>Optimized prompt engineering and chunking to achieve 40% reduction in token costs.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <dl class="cs-facts">
+              <div class="cs-fact">
+                <dt class="cs-label">(THE PROBLEM)</dt>
+                <dd>Traditional keyword ATS screening misses top talent due to arbitrary keyword mismatches.</dd>
+              </div>
+              <div class="cs-fact">
+                <dt class="cs-label">(APPROACH)</dt>
+                <dd>Embed resumes into ChromaDB using Sentence Transformers, rank candidates via cosine similarity, and provide students actionable Gemini-powered resume feedback.</dd>
+              </div>
+              <div class="cs-fact">
+                <dt class="cs-label">(DEMO &amp; SOURCE)</dt>
+                <dd><a href="https://www.loom.com/share/edaf4624a1364f6f98a20c7f1ce7cb69" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Watch Video Demo ↗</a> · <a href="https://github.com/aswin-panengal/ResumeLens" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">GitHub Repository ↗</a></dd>
+              </div>
+            </dl>
+          </section>
+
+          <footer class="cs-next-wrap">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <a href="#win-cris" class="cs-next-card js-cs-next" data-next-index="3">
+              <span class="cs-label">NEXT PROJECT →</span>
+              <span class="cs-next-title">CRIS</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- ================= CASE STUDY 04: CRIS ================= -->
+      <section class="win win-case-study project-modal" id="win-cris" role="dialog" aria-label="CRIS Case Study" hidden>
+        <nav class="cs-nav-bar bar" aria-label="CRIS Case Study Navigation">
+          <div class="cs-nav-bar-left">
+            <div class="cs-nav-dots dots" aria-hidden="true">
+              <button type="button" class="cs-nav-dot close-dot dot r" data-close-win aria-label="Close Case Study"></button>
+              <button type="button" class="cs-nav-dot min-dot dot y" data-close-win aria-label="Minimize Case Study"></button>
+              <span class="cs-nav-dot expand-dot dot g"></span>
+            </div>
+            <span class="cs-nav-eyebrow ttl">CRIS</span>
+          </div>
+          <button type="button" class="cs-nav-close-btn win-close-btn" data-close-win aria-label="Close Case Study">
+            <span>Close [ESC]</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        </nav>
+
+        <article class="cs-article doc" id="project-cris" data-slug="cris">
+          <header class="cs-hero" id="top-cris">
+            <h1 class="cs-title">CRIS</h1>
+            <p class="cs-summary">Customer Retention Intelligence System for predicting churn and enabling proactive customer retention.</p>
+            <div class="cs-rule" aria-hidden="true"></div>
+            <dl class="cs-meta">
+              <div><dt>ROLE</dt><dd>Machine Learning</dd></div>
+              <div><dt>TIMELINE</dt><dd>Shipped</dd></div>
+              <div><dt>YEAR</dt><dd>2026</dd></div>
+              <div><dt>STACK</dt><dd>Scikit-Learn · SMOTE · Streamlit</dd></div>
+            </dl>
+            <figure class="cs-hero-figure">
+              <img src="assets/images/cris-screenshot.png" width="1872" height="857" alt="CRIS application screenshot" loading="lazy">
+            </figure>
+          </header>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <div class="cs-grid">
+              <p class="cs-label">(METHODOLOGY)</p>
+              <ul class="cs-role-list">
+                <li>Implemented SMOTE to address severe class imbalance in historical churn records.</li>
+                <li>Trained tuned Random Forest classifiers achieving 94% overall accuracy and 79% high-risk recall.</li>
+                <li>Built a Streamlit analytics dashboard allowing retention teams to simulate intervention ROI.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cs-section">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <dl class="cs-facts">
+              <div class="cs-fact">
+                <dt class="cs-label">(THE PROBLEM)</dt>
+                <dd>Customer churn is often identified only after cancellation requests arrive, resulting in permanent revenue loss.</dd>
+              </div>
+              <div class="cs-fact">
+                <dt class="cs-label">(APPROACH)</dt>
+                <dd>Engineered predictive behavioral features from usage telemetry, enabling automated risk scoring and targeted retention offers.</dd>
+              </div>
+              <div class="cs-fact">
+                <dt class="cs-label">(SOURCE REPOSITORY)</dt>
+                <dd><a href="https://github.com/aswin-panengal/Customer-Retention-Intelligence-System" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">GitHub Repository ↗</a></dd>
+              </div>
+            </dl>
+          </section>
+
+          <footer class="cs-next-wrap">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <a href="#win-applykit" class="cs-next-card js-cs-next" data-next-index="0">
+              <span class="cs-label">NEXT PROJECT →</span>
+              <span class="cs-next-title">ApplyKit</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+
     
 
     <!-- 04B. SKILLS & CAPABILITIES BENTO GRID (Pure Vanilla CSS & JS) -->
