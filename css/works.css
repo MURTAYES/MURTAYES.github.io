@@ -346,6 +346,21 @@
   left: -1px;
 }
 
+.folder-front-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.folder-front-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+  display: block;
+}
+
 .folder-front-title {
   font-size: 25px;
   font-weight: 700;
