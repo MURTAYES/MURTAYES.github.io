@@ -127,52 +127,36 @@
     render();
 
     // --------------------------------------------------------------------------
-    // White -> Black -> White Hysteresis Viewport Scrub Engine
-    // Ensures seamless 0.8s cubic-bezier cross-fades without premature cutoffs
+    // White -> Black -> White Viewport Scrub Engine
+    // Smooth, 60fps GPU-accelerated transition as #building enters and exits
     // --------------------------------------------------------------------------
     var BODY_DARK_CLASS = "is-dark";
-    var SWITCHING_CLASS = "theme-switching";
-    var SWITCHING_DURATION = 850;
-
-    var switchingTimeout = null;
 
     function setDarkMode(activar) {
       var body = document.body;
-
       if (activar === body.classList.contains(BODY_DARK_CLASS)) {
         return;
       }
-
-      body.classList.add(SWITCHING_CLASS);
-
       if (activar) {
         body.classList.add(BODY_DARK_CLASS);
       } else {
         body.classList.remove(BODY_DARK_CLASS);
       }
-
-      if (switchingTimeout) {
-        clearTimeout(switchingTimeout);
-      }
-
-      switchingTimeout = setTimeout(function () {
-        body.classList.remove(SWITCHING_CLASS);
-        switchingTimeout = null;
-      }, SWITCHING_DURATION);
     }
 
     function updateThemeOnScroll() {
       var rect = section.getBoundingClientRect();
       var vh = window.innerHeight || document.documentElement.clientHeight;
-      var isDarkCurrent = document.body.classList.contains(BODY_DARK_CLASS);
+      var isDark = document.body.classList.contains(BODY_DARK_CLASS);
 
-      var shouldBeDark = false;
-      if (isDarkCurrent) {
-        // Hysteresis exit: stay dark until top scrolls down past 75% or bottom scrolls up past 20%
-        shouldBeDark = rect.top < vh * 0.75 && rect.bottom > vh * 0.20;
+      // Smooth trigger window with graceful hysteresis:
+      // Enter dark when section top enters upper viewport (<= 75% vh) and bottom is still in view (>= 80px)
+      // Exit dark when section top scrolls out below (>= 85% vh) or bottom scrolls out above (<= 60px)
+      var shouldBeDark;
+      if (isDark) {
+        shouldBeDark = rect.top < vh * 0.85 && rect.bottom > 60;
       } else {
-        // Hysteresis enter: turn dark when top reaches 60% and bottom is still below 35%
-        shouldBeDark = rect.top <= vh * 0.60 && rect.bottom >= vh * 0.35;
+        shouldBeDark = rect.top <= vh * 0.75 && rect.bottom >= 120;
       }
 
       setDarkMode(shouldBeDark);
