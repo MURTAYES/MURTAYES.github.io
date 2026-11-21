@@ -20,7 +20,7 @@
   height: calc(100vh - var(--hh));
   height: calc(100svh - var(--hh));
   font-size: clamp(10px, min(1.18vw, calc((100svh - var(--hh)) / 44)), 15.5px);
-  background: var(--page-bg, #ffffff);
+  background: transparent;
   touch-action: pan-y;
   user-select: none;
   -webkit-font-smoothing: antialiased;

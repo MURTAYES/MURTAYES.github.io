@@ -141,18 +141,22 @@
       var rect = section.getBoundingClientRect();
       var vh = window.innerHeight || document.documentElement.clientHeight;
 
-      // Enter window: as #building enters viewport from below (rect.top: vh -> vh * 0.25)
-      var enterSpan = vh * 0.75;
-      var enterProgress = clamp((vh - rect.top) / enterSpan, 0, 1);
+      // 1. Enter from bottom: darkens as #building scrolls up into viewport
+      // Starts as #building enters (rect.top <= vh * 0.90) and reaches pure black when rect.top <= vh * 0.20
+      var enterStart = vh * 0.90;
+      var enterEnd = vh * 0.20;
+      var enterProgress = clamp((enterStart - rect.top) / (enterStart - enterEnd), 0, 1);
 
-      // Exit window: as #building leaves viewport above (rect.bottom: vh * 0.75 -> 0)
-      var exitSpan = vh * 0.75;
-      var exitProgress = clamp(rect.bottom / exitSpan, 0, 1);
+      // 2. Exit to top: lightens as #building scrolls up out of viewport
+      // Starts as #building bottom leaves (rect.bottom <= vh * 0.85) and reaches pure white when rect.bottom <= vh * 0.15
+      var exitStart = vh * 0.85;
+      var exitEnd = vh * 0.15;
+      var exitProgress = clamp((rect.bottom - exitEnd) / (exitStart - exitEnd), 0, 1);
 
       // Raw darkness factor: 0.0 (pure white) to 1.0 (pure black)
       var rawDarkness = Math.min(enterProgress, exitProgress);
 
-      // Smooth cosine curve for velvet-soft transitions
+      // Smooth cosine curve for velvet-soft optical ease
       var k = 0.5 - 0.5 * Math.cos(rawDarkness * Math.PI);
 
       // Exact color interpolation:
@@ -170,18 +174,27 @@
       var mutedRgb = "rgb(" + mutedR + "," + mutedG + "," + mutedB + ")";
       var borderRgb = "rgba(" + (k > 0.5 ? "255,255,255," : "0,0,0,") + borderAlpha + ")";
 
-      // Update CSS custom properties in real time
+      // Update CSS custom properties and background colors on both documentElement and body
       var rootStyle = document.documentElement.style;
+      var bodyStyle = document.body.style;
+
       rootStyle.setProperty("--page-bg", bgRgb);
       rootStyle.setProperty("--page-text", textRgb);
       rootStyle.setProperty("--page-muted", mutedRgb);
       rootStyle.setProperty("--border-subtle", borderRgb);
 
-      document.body.style.backgroundColor = bgRgb;
-      document.body.style.color = textRgb;
+      bodyStyle.setProperty("--page-bg", bgRgb);
+      bodyStyle.setProperty("--page-text", textRgb);
+      bodyStyle.setProperty("--page-muted", mutedRgb);
+      bodyStyle.setProperty("--border-subtle", borderRgb);
 
-      // Synchronize .is-dark class at 45% midpoint for icons, logo & cursor
-      var isDark = k > 0.45;
+      bodyStyle.backgroundColor = bgRgb;
+      bodyStyle.color = textRgb;
+      rootStyle.backgroundColor = bgRgb;
+      rootStyle.color = textRgb;
+
+      // Synchronize .is-dark class at 50% midpoint for icons, logo & cursor
+      var isDark = k > 0.5;
       if (isDark !== document.body.classList.contains(BODY_DARK_CLASS)) {
         if (isDark) {
           document.body.classList.add(BODY_DARK_CLASS);

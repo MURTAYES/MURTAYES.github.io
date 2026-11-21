@@ -6,7 +6,7 @@
 .home-quote-block {
   position: relative;
   height: 260vh; /* Controls how long the section stays pinned while scrolling */
-  background-color: var(--page-bg, #ffffff);
+  background-color: transparent;
   color: var(--page-text, #060606);
   z-index: 10;
 }
@@ -22,7 +22,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background-color: var(--page-bg, #ffffff);
+  background-color: transparent;
 }
 
 /* 3. RADIAL DOT PATTERN BACKGROUND */
@@ -70,11 +70,11 @@
 }
 
 body.is-dark .home-quote-block {
-  background-color: var(--page-bg);
+  background-color: transparent;
 }
 
 body.is-dark .home-quote-block__sticky {
-  background-color: var(--page-bg);
+  background-color: transparent;
 }
 
 body.is-dark .home-quote-block__titulo {
