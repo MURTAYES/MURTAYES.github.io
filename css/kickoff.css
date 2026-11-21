@@ -1,0 +1,1360 @@
+/* ==========================================================================
+   KICKOFF ARENA — FC27 AUTHENTIC DIGITAL REVO ARCHITECTURE
+   Extracted 1:1 from EA SPORTS FC 27 & Digital Revo System
+   Zero External Dependencies · 60fps GPU Hardware Accelerated · Full Offline
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Local Font Declarations
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'CruyffSansExpanded';
+  src: url('../assets/fonts/CruyffSansExpanded-Heavy.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CruyffSansCondensed';
+  src: url('../assets/fonts/CruyffSansCondensed-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CruyffSansCondensed';
+  src: url('../assets/fonts/CruyffSansCondensed-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ElectronicArtsText';
+  src: url('../assets/fonts/ElectronicArtsText-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ElectronicArtsText';
+  src: url('../assets/fonts/ElectronicArtsText-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   1. Theme Tokens & Scoped Variables
+   -------------------------------------------------------------------------- */
+#win-kickoff {
+  --rv-bg: #151616;
+  --rv-surface: #1E1F1E;
+  --rv-surface-alt: #3F403F;
+  --rv-black: #0C0C0C;
+  --rv-header: #171A29;
+  --rv-footer: #2A2B2A;
+  --rv-ink: #E7E7E3;
+  --rv-ink-muted: #AFAFAF;
+  --rv-ink-faint: #8C8D8A;
+  --rv-accent: #07F468;
+  --rv-accent-hover: #0AB751;
+  --rv-accent-soft: #1CF575;
+  --rv-accent-pale: #97FCC1;
+  --rv-border: rgba(255, 255, 255, 0.10);
+  --rv-border-subtle: rgba(255, 255, 255, 0.06);
+  --rv-radius: 4px;
+
+  --rv-font-display: 'CruyffSansExpanded', -apple-system, sans-serif;
+  --rv-font-condensed: 'CruyffSansCondensed', -apple-system, sans-serif;
+  --rv-font-body: 'ElectronicArtsText', -apple-system, sans-serif;
+}
+
+#win-kickoff .cs-article,
+#win-kickoff #project-kickoff {
+  background-color: var(--rv-bg) !important;
+  color: var(--rv-ink) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  scrollbar-color: var(--rv-accent) var(--rv-black);
+}
+
+#win-kickoff .cs-nav-bar {
+  background: var(--rv-header) !important;
+  border-bottom: 1px solid var(--rv-border) !important;
+  color: var(--rv-ink) !important;
+}
+
+#win-kickoff .cs-nav-bar-left .ttl {
+  color: var(--rv-ink) !important;
+  font-family: var(--rv-font-condensed);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+#win-kickoff .win-close-btn {
+  color: var(--rv-ink-muted) !important;
+  font-family: var(--rv-font-condensed);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#win-kickoff .win-close-btn:hover {
+  color: var(--rv-accent) !important;
+  border-color: var(--rv-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Structural Layout
+   -------------------------------------------------------------------------- */
+.rv-page {
+  font-family: var(--rv-font-body);
+  background-color: var(--rv-bg);
+  color: var(--rv-ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.rv-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 3.5vw, 2.75rem);
+  padding-right: clamp(1.25rem, 3.5vw, 2.75rem);
+  box-sizing: border-box;
+}
+
+.rv-section-space {
+  padding-top: clamp(4rem, 8vh, 7.5rem);
+  padding-bottom: clamp(4rem, 8vh, 7.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   3. Dual-Label Text Roll & Interactive Buttons
+   -------------------------------------------------------------------------- */
+.rv-btn-content {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 1.25em;
+  vertical-align: middle;
+}
+
+.rv-btn-label {
+  display: block;
+  transform: translateY(0%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.rv-btn-label-copy {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: block;
+  color: var(--rv-accent);
+}
+
+.rv-roll-trigger:hover .rv-btn-label,
+.rv-roll-trigger:focus-visible .rv-btn-label,
+.rv-btn:hover .rv-btn-label,
+.rv-btn:focus-visible .rv-btn-label {
+  transform: translateY(-100%);
+}
+
+.rv-btn-fc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--rv-accent);
+  color: var(--rv-black);
+  font-family: var(--rv-font-condensed);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--rv-radius);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.rv-btn-fc:hover {
+  background-color: var(--rv-accent-hover);
+}
+
+.rv-btn-fc-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--rv-ink);
+  font-family: var(--rv-font-condensed);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--rv-radius);
+  border: 1px solid var(--rv-border);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.rv-btn-fc-outline:hover {
+  border-color: var(--rv-accent);
+  color: var(--rv-accent);
+  background-color: rgba(7, 244, 104, 0.05);
+}
+
+.rv-btn-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--rv-font-condensed);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+
+.rv-btn-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--rv-accent);
+  transform-origin: right center;
+  transform: scaleX(0);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rv-btn-underline:hover::after,
+.rv-btn-underline:focus-visible::after {
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   4. Sticky Frosted Header (.rv-header)
+   -------------------------------------------------------------------------- */
+.rv-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  background-color: rgba(23, 26, 41, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: padding 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.rv-header.rv-is-scrolled {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background-color: rgba(23, 26, 41, 0.94);
+  border-bottom-color: var(--rv-border);
+}
+
+.rv-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rv-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--rv-ink);
+}
+
+.rv-logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--rv-radius);
+  object-fit: contain;
+}
+
+.rv-logo-text {
+  font-family: var(--rv-font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rv-logo-text span {
+  color: var(--rv-accent);
+}
+
+.rv-nav {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (min-width: 860px) {
+  .rv-nav {
+    display: flex;
+  }
+}
+
+.rv-nav a {
+  font-family: var(--rv-font-condensed);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rv-ink-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.rv-nav a:hover {
+  color: var(--rv-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero & Scroll-Linked Media Morph (.reel-stage.is-linked)
+   -------------------------------------------------------------------------- */
+.rv-reel-stage {
+  position: relative;
+  padding-top: clamp(2.5rem, 5vh, 4.5rem);
+  padding-bottom: clamp(2rem, 4vh, 4rem);
+}
+
+.rv-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--rv-font-condensed);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--rv-accent);
+  margin-bottom: 1rem;
+}
+
+.rv-hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background-color: var(--rv-accent);
+}
+
+.rv-hero-heading h1 {
+  font-family: var(--rv-font-display);
+  font-size: clamp(2.35rem, 5.6vw, 5.25rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  margin: 0 0 1.5rem 0;
+}
+
+.rv-hero-heading h1 span {
+  color: var(--rv-accent);
+}
+
+.rv-hero-bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .rv-hero-bottom {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: end;
+  }
+}
+
+.rv-hero-intro {
+  font-family: var(--rv-font-body);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--rv-ink-muted);
+  max-width: 58ch;
+  margin: 0;
+}
+
+.rv-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.rv-hero-reel-slot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--rv-radius);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.2);
+  display: block;
+}
+
+/* Wide Media Stage */
+.rv-wide-media {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 2.5rem auto 0 auto;
+  padding: 0 clamp(1.25rem, 3.5vw, 2.75rem);
+  box-sizing: border-box;
+}
+
+.rv-reel-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--rv-radius);
+  overflow: hidden;
+  background-color: var(--rv-black);
+  border: 1px solid var(--rv-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  will-change: transform, width, height;
+}
+
+.rv-reel-frame video,
+.rv-reel-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   6. Statement & 5-Point Pillars (.rv-statement)
+   -------------------------------------------------------------------------- */
+.rv-statement {
+  position: relative;
+}
+
+.rv-statement-title {
+  font-family: var(--rv-font-display);
+  font-size: clamp(1.9rem, 4vw, 3.75rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  margin-bottom: clamp(2rem, 4.5vh, 4rem);
+}
+
+.rv-statement-title .rv-ink-accent {
+  color: var(--rv-accent);
+}
+
+.rv-statement-title span[data-ink-word] {
+  transition: opacity 0.35s ease;
+  will-change: opacity;
+}
+
+.rv-statement-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 960px) {
+  .rv-statement-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4.5rem;
+  }
+}
+
+.rv-statement-desc {
+  font-family: var(--rv-font-body);
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--rv-ink-muted);
+}
+
+@media (min-width: 960px) {
+  .rv-statement-desc {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+
+.rv-statement-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rv-statement-point {
+  position: relative;
+  background-color: var(--rv-surface);
+  border: 1px solid var(--rv-border);
+  border-radius: var(--rv-radius);
+  padding: 1.5rem 1.75rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.5rem;
+  align-items: baseline;
+  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+
+.rv-statement-point:hover {
+  border-color: var(--rv-accent);
+  background-color: #242624;
+  transform: translateX(6px);
+}
+
+.rv-point-num {
+  font-family: var(--rv-font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--rv-accent);
+  line-height: 1;
+}
+
+.rv-point-copy h3 {
+  font-family: var(--rv-font-condensed);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  margin: 0 0 0.5rem 0;
+}
+
+.rv-point-copy p {
+  font-family: var(--rv-font-body);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--rv-ink-muted);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Featured Showcase Grid (.rv-featured)
+   -------------------------------------------------------------------------- */
+.rv-featured {
+  position: relative;
+}
+
+.rv-project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .rv-project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.rv-project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--rv-surface);
+  border: 1px solid var(--rv-border);
+  border-radius: var(--rv-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.rv-project-card:hover {
+  border-color: var(--rv-accent);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.rv-project-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--rv-black);
+}
+
+.rv-project-media img,
+.rv-project-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rv-project-card:hover .rv-project-media img,
+.rv-project-card:hover .rv-project-media video {
+  transform: scale(1.05);
+}
+
+.rv-project-meta {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--rv-border-subtle);
+}
+
+.rv-project-meta h3 {
+  font-family: var(--rv-font-condensed);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  margin: 0 0 0.25rem 0;
+}
+
+.rv-project-meta span {
+  font-family: var(--rv-font-body);
+  font-size: 0.8125rem;
+  color: var(--rv-accent);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   8. Bento Capabilities Grid & Isometric SVG (.rv-services)
+   -------------------------------------------------------------------------- */
+.rv-services {
+  position: relative;
+  background-color: var(--rv-black);
+  border-top: 1px solid var(--rv-border);
+  border-bottom: 1px solid var(--rv-border);
+  padding-top: clamp(4rem, 8vh, 7rem);
+  padding-bottom: clamp(4rem, 8vh, 7rem);
+}
+
+.rv-services-heading {
+  font-family: var(--rv-font-display);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  margin-bottom: 3rem;
+}
+
+.rv-services-heading span {
+  color: var(--rv-accent);
+}
+
+.rv-service-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .rv-service-grid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+.rv-service-right-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .rv-service-right-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rv-service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--rv-surface);
+  border: 1px solid var(--rv-border);
+  border-radius: var(--rv-radius);
+  padding: 2rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.rv-service-card:hover {
+  border-color: var(--rv-accent);
+  background-color: #232523;
+}
+
+.rv-service-card-featured {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rv-service-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rv-radius);
+  background-color: rgba(7, 244, 104, 0.08);
+  color: var(--rv-accent);
+  margin-bottom: 1.25rem;
+}
+
+.rv-service-card h3 {
+  font-family: var(--rv-font-condensed);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  margin: 0 0 0.75rem 0;
+}
+
+.rv-service-card p {
+  font-family: var(--rv-font-body);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--rv-ink-muted);
+  margin: 0 0 1.5rem 0;
+}
+
+.rv-service-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rv-service-tags li {
+  font-family: var(--rv-font-condensed);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rv-ink-muted);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--rv-border);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--rv-radius);
+}
+
+.rv-service-card-link {
+  font-family: var(--rv-font-condensed);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rv-accent);
+  margin-top: auto;
+}
+
+/* 3-Layer Isometric 3D SVG Motion */
+.rv-platform-motion {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin: 1.5rem auto;
+  pointer-events: none;
+}
+
+.rv-platform-motion svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rv-platform-plane {
+  fill: #151616;
+  stroke: var(--rv-border);
+  stroke-width: 1.5;
+}
+
+.rv-platform-edge {
+  fill: none;
+  stroke: var(--rv-border);
+  stroke-width: 1.5;
+}
+
+.rv-platform-guide {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.rv-platform-shadow {
+  fill: rgba(0, 0, 0, 0.45);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rv-platform-window {
+  fill: rgba(7, 244, 104, 0.08);
+  stroke: var(--rv-accent);
+  stroke-width: 1.5;
+}
+
+.rv-platform-circuit {
+  stroke: var(--rv-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  animation: rvCircuitFlow 2.8s linear infinite;
+}
+
+.rv-platform-code {
+  stroke: var(--rv-accent-pale);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.rv-platform-dot {
+  fill: var(--rv-accent);
+  animation: rvPulseDot 1.6s ease-in-out infinite;
+}
+
+.rv-platform-layer {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rv-platform-layer-bottom {
+  transform: translateY(96px);
+}
+
+.rv-platform-layer-middle {
+  transform: translateY(48px);
+}
+
+.rv-platform-layer-top {
+  transform: translateY(0);
+}
+
+/* Expansion on hover */
+.rv-service-card-featured:hover .rv-platform-layer-bottom {
+  transform: translateY(118px);
+}
+
+.rv-service-card-featured:hover .rv-platform-layer-middle {
+  transform: translateY(58px);
+}
+
+.rv-service-card-featured:hover .rv-platform-layer-top {
+  transform: translateY(-8px);
+}
+
+.rv-service-card-featured:hover .rv-platform-shadow {
+  transform: scale(0.85);
+  opacity: 0.3;
+}
+
+@keyframes rvCircuitFlow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes rvPulseDot {
+  0%, 100% { r: 3; fill: var(--rv-accent); }
+  50% { r: 5; fill: var(--rv-accent-soft); }
+}
+
+/* --------------------------------------------------------------------------
+   9. Dual-Lane Infinite Marquee (.rv-clients)
+   -------------------------------------------------------------------------- */
+.rv-clients {
+  position: relative;
+  overflow: hidden;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+  background-color: var(--rv-bg);
+  border-bottom: 1px solid var(--rv-border);
+}
+
+.rv-clients-label {
+  font-family: var(--rv-font-condensed);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--rv-ink-faint);
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.rv-clients-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.rv-clients-lane {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+}
+
+.rv-clients-track {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  flex-shrink: 0;
+  animation: rvMarqueeLeft 28s linear infinite;
+  will-change: transform;
+}
+
+.rv-clients-lane.rv-reverse .rv-clients-track {
+  animation: rvMarqueeRight 28s linear infinite;
+}
+
+.rv-clients:hover .rv-clients-track {
+  animation-play-state: paused;
+}
+
+.rv-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: var(--rv-font-condensed);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rv-ink-muted);
+  white-space: nowrap;
+}
+
+.rv-marquee-item img {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.rv-marquee-item:hover img {
+  opacity: 1;
+}
+
+.rv-marquee-diamond {
+  color: var(--rv-accent);
+  font-size: 0.75rem;
+}
+
+@keyframes rvMarqueeLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes rvMarqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+/* --------------------------------------------------------------------------
+   10. Pinned Horizontal Scroll Insights (.rv-pin-spacer)
+   -------------------------------------------------------------------------- */
+.rv-pin-spacer {
+  position: relative;
+  width: 100%;
+}
+
+.rv-insights-scroll {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-top: clamp(4rem, 8vh, 6rem);
+  padding-bottom: clamp(4rem, 8vh, 6rem);
+}
+
+.rv-insights-track {
+  display: flex;
+  gap: 2rem;
+  will-change: transform;
+  padding-left: clamp(1.25rem, 3.5vw, 2.75rem);
+  padding-right: clamp(1.25rem, 3.5vw, 2.75rem);
+}
+
+.rv-insight-panel {
+  flex: 0 0 clamp(320px, 78vw, 840px);
+  background-color: var(--rv-surface);
+  border: 1px solid var(--rv-border);
+  border-radius: var(--rv-radius);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rv-service-number {
+  font-family: var(--rv-font-condensed);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--rv-accent);
+  margin-bottom: 1.25rem;
+}
+
+.rv-insight-copy h2 {
+  font-family: var(--rv-font-display);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  margin: 0 0 1rem 0;
+}
+
+.rv-insight-copy h2 span {
+  color: var(--rv-accent);
+}
+
+.rv-insight-copy h3 {
+  font-family: var(--rv-font-condensed);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rv-ink-muted);
+  margin: 0 0 1rem 0;
+}
+
+.rv-insight-copy p {
+  font-family: var(--rv-font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--rv-ink-muted);
+  max-width: 60ch;
+  margin: 0 0 2rem 0;
+}
+
+.rv-insight-diagram {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 1rem;
+}
+
+.rv-source-line {
+  font-family: var(--rv-font-body);
+  font-size: 0.8125rem;
+  color: var(--rv-ink-faint);
+  margin-top: 1.5rem;
+}
+
+.rv-source-line a {
+  color: var(--rv-accent);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   11. 4-Step Interactive Process Timeline (.rv-process)
+   -------------------------------------------------------------------------- */
+.rv-process {
+  position: relative;
+}
+
+.rv-process-heading {
+  font-family: var(--rv-font-display);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  margin-bottom: 3.5rem;
+}
+
+.rv-process-heading span {
+  color: var(--rv-accent);
+}
+
+.rv-steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.rv-steps-track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.rv-steps-track::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--rv-border);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.rv-step-node {
+  position: relative;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--rv-surface);
+  border: 2px solid var(--rv-border);
+  color: var(--rv-ink-muted);
+  font-family: var(--rv-font-display);
+  font-weight: 900;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s ease;
+}
+
+.rv-step-node.active {
+  background-color: var(--rv-accent);
+  border-color: var(--rv-accent);
+  color: var(--rv-black);
+  box-shadow: 0 0 16px rgba(7, 244, 104, 0.4);
+}
+
+.rv-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .rv-steps-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.rv-step-card {
+  background-color: var(--rv-surface);
+  border: 1px solid var(--rv-border);
+  border-radius: var(--rv-radius);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.rv-step-card:hover {
+  border-color: var(--rv-accent);
+  transform: translateY(-4px);
+}
+
+.rv-step-mobile-num {
+  font-family: var(--rv-font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--rv-accent);
+  margin-bottom: 0.75rem;
+}
+
+.rv-step-card h3 {
+  font-family: var(--rv-font-condensed);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rv-ink);
+  margin: 0 0 0.75rem 0;
+}
+
+.rv-step-card p {
+  font-family: var(--rv-font-body);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--rv-ink-muted);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   12. Full-Bleed Cover Image (.rv-cover-image)
+   -------------------------------------------------------------------------- */
+.rv-cover-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  max-height: 540px;
+  overflow: hidden;
+  margin-top: 3rem;
+  border-top: 1px solid var(--rv-border);
+  border-bottom: 1px solid var(--rv-border);
+}
+
+.rv-cover-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  transition: transform 0.2s ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   13. Architectural Footer (.rv-footer)
+   -------------------------------------------------------------------------- */
+.rv-footer {
+  background-color: var(--rv-footer);
+  border-top: 1px solid var(--rv-border);
+  padding-top: clamp(4rem, 8vh, 6.5rem);
+  padding-bottom: clamp(3rem, 6vh, 4.5rem);
+  color: var(--rv-ink);
+}
+
+.rv-footer-lead {
+  font-family: var(--rv-font-display);
+  font-size: clamp(2.1rem, 4.5vw, 4.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin-bottom: 3.5rem;
+}
+
+.rv-footer-lead a {
+  color: var(--rv-ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--rv-accent);
+  transition: color 0.2s ease;
+}
+
+.rv-footer-lead a:hover {
+  color: var(--rv-accent);
+}
+
+.rv-footer-lead span {
+  color: var(--rv-accent);
+}
+
+.rv-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .rv-footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.rv-footer-eyebrow {
+  font-family: var(--rv-font-condensed);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--rv-accent);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.rv-footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.rv-footer-nav a,
+.rv-footer-grid p,
+.rv-footer-grid a {
+  font-family: var(--rv-font-body);
+  font-size: 0.9375rem;
+  color: var(--rv-ink-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.rv-footer-nav a:hover,
+.rv-footer-grid a:hover {
+  color: var(--rv-accent);
+}
+
+.rv-footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rv-border);
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .rv-footer-bottom {
+    flex-direction: row;
+  }
+}
+
+.rv-footer-bottom span {
+  font-family: var(--rv-font-body);
+  font-size: 0.8125rem;
+  color: var(--rv-ink-faint);
+}
+
+/* --------------------------------------------------------------------------
+   14. Accessibility (prefers-reduced-motion: reduce)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .rv-btn-label,
+  .rv-btn-underline::after,
+  .rv-project-media img,
+  .rv-platform-motion,
+  .rv-platform-layer,
+  .rv-cover-image img {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .rv-clients-track {
+    animation: none !important;
+  }
+}

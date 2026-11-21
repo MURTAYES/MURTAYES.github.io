@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/building.css">
   <link rel="stylesheet" href="css/works.css">
   <link rel="stylesheet" href="css/case-study.css">
+  <link rel="stylesheet" href="css/kickoff.css">
   <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/cursor.css">
@@ -1505,182 +1506,522 @@ c4 26 5 51 4 56 -2 6 -28 -2 -56 -17z"/>
         </nav>
 
         <article class="cs-article doc" id="project-kickoff" data-slug="kickoff">
-          <header class="cs-hero" id="top-kickoff">
-            <div class="ko-header-meta-row">
-              <span class="ko-eyebrow-pill">SPORTS VENUE ENGINE · NEXT.JS 16</span>
-              <span class="ko-status-live"><span class="ko-pulse-dot"></span> REALTIME VENUE STACK</span>
-            </div>
-            <h1 class="cs-title">Kickoff <img src="assets/images/ko logo.png" alt="KickOff logo" class="cs-title-icon" width="48" height="48" /></h1>
-            <p class="cs-summary">A high-performance sports venue operating system &amp; real-time match engine engineered for competitive turf arenas. Built with 3D WebGL pitch visualization, atomic slot locking, and automated MFS payment verification.</p>
-            <div class="cs-rule" aria-hidden="true"></div>
-            <dl class="cs-meta">
-              <div><dt>ROLE</dt><dd>Full-Stack &amp; 3D Systems</dd></div>
-              <div><dt>TIMELINE</dt><dd>Shipped MVP</dd></div>
-              <div><dt>YEAR</dt><dd>2026</dd></div>
-              <div><dt>STACK</dt><dd>Next.js 16 · Three.js · Prisma · Tailwind v4</dd></div>
-            </dl>
+          <div class="rv-page">
+            <!-- 1. Sticky Frosted Header -->
+            <header class="rv-header rv-wrap">
+              <div class="rv-header-left">
+                <a class="rv-logo" href="#top-kickoff">
+                  <img class="rv-logo-img" src="assets/images/ko logo.png" alt="KickOff Arena Logo" width="32" height="32" />
+                  <span class="rv-logo-text">KickOff <span>Arena</span></span>
+                </a>
+              </div>
+              <nav class="rv-nav" aria-label="KickOff Navigation">
+                <a href="#arena-reel">Arena</a>
+                <a href="#arena-statement">Pillars</a>
+                <a href="#arena-showcase">Showcase</a>
+                <a href="#arena-capabilities">Capabilities</a>
+                <a href="#arena-insights">Insights</a>
+                <a href="#arena-process">Process</a>
+              </nav>
+              <a class="rv-btn-fc rv-roll-trigger" href="#contact" data-close-win>
+                <span class="rv-btn-content">
+                  <span class="rv-btn-label">Book The Turf</span>
+                  <span class="rv-btn-label rv-btn-label-copy" aria-hidden="true">Book The Turf</span>
+                </span>
+              </a>
+            </header>
 
-            <!-- Video Showcase Frame -->
-            <figure class="cs-hero-figure ko-video-figure">
-              <div class="ko-video-card">
-                <div class="ko-video-bar">
-                  <div class="ko-video-tag">
-                    <span class="ko-tag-dot"></span>
-                    <span>ARENA WALKTHROUGH · 1080P 60FPS</span>
+            <!-- 2. Hero & Scroll-Linked Media Morph (.rv-reel-stage.is-linked) -->
+            <div class="rv-reel-stage is-linked" id="arena-reel">
+              <section class="rv-hero rv-wrap">
+                <span class="rv-hero-eyebrow">Floodlit Five-A-Side Turf · Uttara, Dhaka</span>
+                <div class="rv-hero-heading">
+                  <h1 id="top-kickoff">Book the floodlit turf <span>in 60 seconds.</span> Hold it free for 7 minutes. <span>Pay by bKash. Play.</span></h1>
+                </div>
+                <div class="rv-hero-bottom">
+                  <div>
+                    <p class="rv-hero-intro">Every evening in Dhaka, the same argument plays out: ten friends, one phone, and a turf that is somehow already taken. KickOff Arena was built to end that argument for good. A booking and finance operating platform designed around one belief — renting football should be as fast as playing it.</p>
+                    <div class="rv-hero-actions">
+                      <a class="rv-btn-fc rv-roll-trigger" href="#arena-statement">
+                        <span class="rv-btn-content">
+                          <span class="rv-btn-label">Explore System</span>
+                          <span class="rv-btn-label rv-btn-label-copy" aria-hidden="true">Explore System</span>
+                        </span>
+                      </a>
+                      <a class="rv-btn-fc-outline rv-roll-trigger" href="#arena-capabilities">
+                        <span class="rv-btn-content">
+                          <span class="rv-btn-label">Technical Specs</span>
+                          <span class="rv-btn-label rv-btn-label-copy" aria-hidden="true">Technical Specs</span>
+                        </span>
+                      </a>
+                    </div>
                   </div>
-                  <span class="ko-video-chip">THREE.JS 3D ENGINE</span>
+                  <div class="rv-hero-reel-slot" data-reel-slot="true" aria-hidden="true"></div>
                 </div>
-                <video class="ko-video-element" src="assets/images/kickoff.mp4" poster="assets/images/kickoff-preview.png" controls playsinline preload="metadata" loop muted></video>
-              </div>
-            </figure>
-          </header>
+              </section>
 
-          <!-- System Telemetry Metrics -->
-          <section class="cs-section ko-metrics-section">
-            <div class="cs-rule" aria-hidden="true"></div>
-            <p class="cs-label">(SYSTEM TELEMETRY &amp; BENCHMARKS)</p>
-            <div class="ko-metrics-grid">
-              <div class="ko-metric-card">
-                <span class="ko-metric-val">&lt; 100ms</span>
-                <span class="ko-metric-label">Slot Lease Lock</span>
-                <p class="ko-metric-sub">Atomic concurrency guard preventing overlap disputes.</p>
-              </div>
-              <div class="ko-metric-card">
-                <span class="ko-metric-val">60 FPS</span>
-                <span class="ko-metric-label">WebGL Match Engine</span>
-                <p class="ko-metric-sub">Three.js hardware-accelerated 3D tactical pitch.</p>
-              </div>
-              <div class="ko-metric-card">
-                <span class="ko-metric-val">0 Overlaps</span>
-                <span class="ko-metric-label">Booking Conflicts</span>
-                <p class="ko-metric-sub">Optimistic distributed transaction locks via Prisma.</p>
-              </div>
-              <div class="ko-metric-card">
-                <span class="ko-metric-val">&lt; 3 Sec</span>
-                <span class="ko-metric-label">Automated Gate Pass</span>
-                <p class="ko-metric-sub">Instant bKash/Nagad webhook verification &amp; QR admission.</p>
-              </div>
+              <section class="rv-wide-media" aria-label="KickOff Arena Video Showcase">
+                <div class="rv-reel-frame">
+                  <video loop playsinline muted controls preload="auto" poster="assets/images/kickoff-preview.png" src="assets/images/kickoff.mp4"></video>
+                </div>
+              </section>
             </div>
-          </section>
 
-          <!-- The Problem & Solution -->
-          <section class="cs-section">
-            <div class="cs-rule" aria-hidden="true"></div>
-            <dl class="cs-facts ko-facts-grid">
-              <div class="cs-fact ko-fact-card">
-                <dt class="cs-label">(THE VENUE PROBLEM)</dt>
-                <dd>Competitive night turf slots in urban arenas book out within 30 seconds of release. Managing 50+ weekend squads via fragmented WhatsApp groups and manual bKash screenshots created constant double-bookings, disputes at the gate, and lost venue revenue.</dd>
+            <!-- 3. Statement & 5-Point Pillars (.rv-statement) -->
+            <section class="rv-statement rv-wrap rv-section-space" id="arena-statement">
+              <h2 class="rv-statement-title">
+                <span><span data-ink-word="true">One</span> </span>
+                <span><span data-ink-word="true">venue</span> </span>
+                <span><span data-ink-word="true">from</span> </span>
+                <span class="rv-ink-accent">
+                  <span><span data-ink-word="true">first</span> </span>
+                  <span><span data-ink-word="true">tap</span> </span>
+                  <span><span data-ink-word="true">to</span> </span>
+                  <span><span data-ink-word="true">kickoff</span></span>
+                </span>
+              </h2>
+              <div class="rv-statement-grid">
+                <p class="rv-statement-desc">Underneath the glass, the pitch is priced like what it really is — perishable inventory. An airline-style engine reprices every slot against time of day, remaining capacity, lead time and rain forecast. Floodlit evenings climb. Empty last-minute slots liquidate. Early birds get rewarded. Every multiplier is logged for owner audit.</p>
+                <ol class="rv-statement-points">
+                  <li class="rv-statement-point">
+                    <span class="rv-point-num">01</span>
+                    <div class="rv-point-copy">
+                      <h3>Define the slot</h3>
+                      <p>Fourteen-day date bar with live slot grid, honest pricing, plain-language weather badges, and multi-slot picks for 90-minute battles.</p>
+                    </div>
+                  </li>
+                  <li class="rv-statement-point">
+                    <span class="rv-point-num">02</span>
+                    <div class="rv-point-copy">
+                      <h3>Freeze the clock</h3>
+                      <p>Tap any slot and it freezes across all devices for seven minutes with an overhead countdown while your squad confirms.</p>
+                    </div>
+                  </li>
+                  <li class="rv-statement-point">
+                    <span class="rv-point-num">03</span>
+                    <div class="rv-point-copy">
+                      <h3>Zero friction checkout</h3>
+                      <p>Three fields: name, phone, email. No account created, no passwords. The booking reference is the digital entry pass.</p>
+                    </div>
+                  </li>
+                  <li class="rv-statement-point">
+                    <span class="rv-point-num">04</span>
+                    <div class="rv-point-copy">
+                      <h3>Instant MFS settlement</h3>
+                      <p>bKash, Nagad, Visa or Mastercard checkout confirmed with an anti-slip hold-to-pay button in under 60 seconds.</p>
+                    </div>
+                  </li>
+                  <li class="rv-statement-point">
+                    <span class="rv-point-num">05</span>
+                    <div class="rv-point-copy">
+                      <h3>Automated owner books</h3>
+                      <p>Every taka logged into Running, Managing or Upgrade buckets with one-click export for the Chartered Accountant.</p>
+                    </div>
+                  </li>
+                </ol>
               </div>
-              <div class="cs-fact ko-fact-card">
-                <dt class="cs-label">(THE FC-27 INSPIRED SOLUTION)</dt>
-                <dd>Engineered a flat, electric-green venue operating system inspired by EA SPORTS FC 27. Features sub-second slot locking with a 5-minute checkout countdown, interactive 3D tactical pitch, automated MFS payment verification, and player card matchmaking.</dd>
-              </div>
-            </dl>
-          </section>
+            </section>
 
-          <!-- Engine Modules & Stadium Architecture -->
-          <section class="cs-section">
-            <div class="cs-rule" aria-hidden="true"></div>
-            <div class="cs-grid">
-              <h2 class="cs-subhead">Engine Modules &amp; Stadium Architecture</h2>
-              <p class="cs-body">Engineered from the ground up for high-velocity competitive turf leagues, night tournament operations, and frictionless player onboarding.</p>
-            </div>
-            <div class="ko-feature-grid">
-              <article class="ko-feature-card">
-                <div class="ko-feature-num">01</div>
-                <h3 class="ko-feature-title">Interactive 3D WebGL Arena</h3>
-                <p class="ko-feature-desc">Interactive Three.js pitch canvas allowing players to inspect turf boundaries, lighting setup, goalpost dimensions, and tactical formations in full 3D space prior to match booking.</p>
-                <div class="ko-feature-tags">
-                  <span>Three.js</span>
-                  <span>@react-three/fiber</span>
-                  <span>WebGL</span>
+            <!-- 4. Featured Showcase Grid (.rv-featured) -->
+            <section class="rv-featured rv-wrap rv-section-space" id="arena-showcase">
+              <div class="rv-project-grid">
+                <div class="rv-project-card">
+                  <div class="rv-project-media">
+                    <img src="assets/images/ko/scene1.jpg" alt="Dynamic Airline-Style Pricing Matrix" loading="lazy" />
+                  </div>
+                  <div class="rv-project-meta">
+                    <div>
+                      <h3>Dynamic Pricing Engine</h3>
+                      <span>Weather, Demand &amp; Surge Multipliers</span>
+                    </div>
+                  </div>
                 </div>
-              </article>
-
-              <article class="ko-feature-card">
-                <div class="ko-feature-num">02</div>
-                <h3 class="ko-feature-title">Atomic Concurrency Slot Engine</h3>
-                <p class="ko-feature-desc">When a captain selects an 8:00 PM Friday slot, an atomic distributed lease is claimed with a 5-minute checkout countdown. Other users immediately see the slot as pending, permanently preventing double-booking race conditions.</p>
-                <div class="ko-feature-tags">
-                  <span>Prisma ORM</span>
-                  <span>ACID Ledger</span>
-                  <span>Optimistic Lock</span>
+                <div class="rv-project-card">
+                  <div class="rv-project-media">
+                    <img src="assets/images/ko/scene3.jpg" alt="Interactive 3D WebGL Arena" loading="lazy" />
+                  </div>
+                  <div class="rv-project-meta">
+                    <div>
+                      <h3>Interactive 3D Pitch</h3>
+                      <span>Three.js Hardware Accelerated</span>
+                    </div>
+                  </div>
                 </div>
-              </article>
-
-              <article class="ko-feature-card">
-                <div class="ko-feature-num">03</div>
-                <h3 class="ko-feature-title">Automated Dual MFS Checkout</h3>
-                <p class="ko-feature-desc">Eliminates manual payment checking. Direct API verification for bKash and Nagad validates transaction IDs and instantly generates an encrypted digital QR pass that gate staff scan at match arrival.</p>
-                <div class="ko-feature-tags">
-                  <span>bKash API</span>
-                  <span>Nagad API</span>
-                  <span>QR Gate Pass</span>
-                </div>
-              </article>
-
-              <article class="ko-feature-card">
-                <div class="ko-feature-num">04</div>
-                <h3 class="ko-feature-title">Legends Matchmaking &amp; Player Cards</h3>
-                <p class="ko-feature-desc">FC-styled digital player badges featuring pace, shot power, match win rates, and attendance streaks. Squad captains can scout solo players and challenge rival squads for tournament fixtures.</p>
-                <div class="ko-feature-tags">
-                  <span>Framer Motion</span>
-                  <span>Elo Rating</span>
-                  <span>Team Builder</span>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <!-- Field Tested: Night Turf Operations -->
-          <section class="cs-section">
-            <div class="cs-rule" aria-hidden="true"></div>
-            <div class="cs-grid">
-              <h2 class="cs-subhead">Field Tested · Night Turf Operations</h2>
-              <p class="cs-body">Designed for continuous 6:00 PM – 2:00 AM stadium operations with high-contrast night visibility and mobile-first cashier controls.</p>
-            </div>
-            <figure class="ko-ambient-figure">
-              <img src="assets/images/turf-night.png" alt="KickOff floodlit night turf arena" class="ko-ambient-img" loading="lazy">
-              <figcaption class="ko-ambient-caption">
-                <span class="ko-ambient-tag">PRODUCTION TURF</span>
-                <span>High-intensity LED floodlit arena integration with live schedule board sync.</span>
-              </figcaption>
-            </figure>
-          </section>
-
-          <!-- Core Stack Specification -->
-          <section class="cs-section">
-            <div class="cs-rule" aria-hidden="true"></div>
-            <div class="cs-grid">
-              <p class="cs-label">(CORE STACK SPECIFICATION)</p>
-              <div class="ko-spec-list">
-                <div class="ko-spec-row">
-                  <strong>Next.js 16 (App Router &amp; Server Actions)</strong>
-                  <span>Zero-waterfall server rendering, streaming UI, and instant client transitions for stadium operators and mobile players.</span>
-                </div>
-                <div class="ko-spec-row">
-                  <strong>Three.js / React Three Fiber</strong>
-                  <span>GPU-accelerated WebGL tactical field rendering with realistic turf materials, ball physics, and floodlight reflections.</span>
-                </div>
-                <div class="ko-spec-row">
-                  <strong>Prisma ORM &amp; PostgreSQL</strong>
-                  <span>Strict relational models governing booking transactions, time slot locks, player statistics, and revenue accounting.</span>
-                </div>
-                <div class="ko-spec-row">
-                  <strong>Tailwind CSS v4 &amp; EA FC27 Design Language</strong>
-                  <span>Electric green signature accents (#07F468), ultra-clean dark canvas, and sharp faceted geometries for competitive sports feel.</span>
+                <div class="rv-project-card">
+                  <div class="rv-project-media">
+                    <img src="assets/images/ko/scene5.jpg" alt="Owner Control Room & Finance Suite" loading="lazy" />
+                  </div>
+                  <div class="rv-project-meta">
+                    <div>
+                      <h3>Owner Control Room</h3>
+                      <span>3-Tap Walkin &amp; Tri-Bucket Ledger</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
+              <a class="rv-btn-underline rv-roll-trigger" href="#arena-capabilities">
+                <span class="rv-btn-content">
+                  <span class="rv-btn-label">See full arena capabilities</span>
+                  <span class="rv-btn-label rv-btn-label-copy" aria-hidden="true">See full arena capabilities</span>
+                </span>
+              </a>
+            </section>
 
-          <footer class="cs-next-wrap">
-            <div class="cs-rule" aria-hidden="true"></div>
-            <a href="#win-applykit" class="cs-next-card js-cs-next" data-next-index="0">
-              <span class="cs-label">NEXT PROJECT →</span>
-              <span class="cs-next-title">ApplyKit</span>
-            </a>
-          </footer>
+            <!-- 5. Bento Capabilities Grid & Isometric SVG (.rv-services) -->
+            <section class="rv-services" id="arena-capabilities">
+              <div class="rv-wrap">
+                <h2 class="rv-services-heading">Engineered for <span>speed and revenue</span></h2>
+                <div class="rv-service-grid">
+                  <!-- Featured Card with 3-Layer Isometric SVG Motion -->
+                  <div class="rv-service-card rv-service-card-featured rv-roll-trigger">
+                    <div>
+                      <span class="rv-service-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                          <path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 13l-2 2 2 2m8-4 2 2-2 2m-3-5-2 6"></path>
+                        </svg>
+                      </span>
+                      <h3>Real-Time Pitch Engine &amp; Concurrency Lock</h3>
+                      <p>Atomic distributed locks prevent double bookings. When a slot is tapped, it locks for seven minutes across all client instances with sub-100ms lease verification.</p>
+                      
+                      <!-- 3-Layer Isometric 3D SVG Motion -->
+                      <span class="rv-platform-motion" aria-hidden="true">
+                        <svg viewBox="0 0 420 320" fill="none" focusable="false">
+                          <ellipse class="rv-platform-shadow" cx="210" cy="299" rx="134" ry="9"></ellipse>
+                          <g class="rv-platform-layer rv-platform-layer-bottom">
+                            <path class="rv-platform-plane" d="M64 100 210 27 356 100 210 173Z"></path>
+                            <path class="rv-platform-edge" d="M64 100v20l146 73 146-73v-20M210 173v20"></path>
+                            <path class="rv-platform-guide" d="M64 120 210 47 356 120"></path>
+                          </g>
+                          <g class="rv-platform-layer rv-platform-layer-middle">
+                            <path class="rv-platform-plane" d="M64 100 210 27 356 100 210 173Z"></path>
+                            <path class="rv-platform-edge" d="M64 100v20l146 73 146-73v-20M210 173v20"></path>
+                            <path class="rv-platform-guide" d="M64 120 210 47 356 120"></path>
+                          </g>
+                          <g class="rv-platform-layer rv-platform-layer-top">
+                            <path class="rv-platform-plane" d="M64 100 210 27 356 100 210 173Z"></path>
+                            <path class="rv-platform-edge" d="M64 100v20l146 73 146-73v-20M210 173v20"></path>
+                            <path class="rv-platform-guide" d="M64 120 210 47 356 120"></path>
+                            <path class="rv-platform-window" d="m112 100 98-49 98 49-98 49Z"></path>
+                            <path class="rv-platform-circuit" d="m134 89 98 49m-61-67 98 49"></path>
+                            <g class="rv-platform-code" transform="translate(187 86) skewY(27)">
+                              <path d="m10 0-10 10 10 10m28-20 10 10-10 10M28-3l-9 26"></path>
+                            </g>
+                            <circle class="rv-platform-dot" cx="210" cy="51" r="3"></circle>
+                          </g>
+                        </svg>
+                      </span>
+
+                      <ul class="rv-service-tags">
+                        <li>Atomic Slot Lock</li>
+                        <li>7-Min Free Hold</li>
+                        <li>Zero Overlaps</li>
+                        <li>Prisma Transactions</li>
+                      </ul>
+                    </div>
+                    <span class="rv-service-card-link" aria-hidden="true">
+                      <span class="rv-btn-content">
+                        <span class="rv-btn-label">Explore Engine</span>
+                        <span class="rv-btn-label rv-btn-label-copy" aria-hidden="true">Explore Engine</span>
+                      </span>
+                    </span>
+                  </div>
+
+                  <!-- 4 Regular Service Cards (2x2 Grid) -->
+                  <div class="rv-service-right-grid">
+                    <div class="rv-service-card rv-roll-trigger">
+                      <span class="rv-service-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                          <path d="M14 15h7m-7 5h7"></path>
+                        </svg>
+                      </span>
+                      <h3>Airline-Style Pricing Matrix</h3>
+                      <p>Dynamic pricing reprices every slot by time, remaining inventory, weather forecast and booking velocity. Clamped by owner floor &amp; ceiling.</p>
+                      <ul class="rv-service-tags">
+                        <li>Rain Discounts</li>
+                        <li>Peak Demand Surge</li>
+                        <li>Yield Optimization</li>
+                      </ul>
+                      <span class="rv-service-card-link" aria-hidden="true">
+                        <span class="rv-btn-content">
+                          <span class="rv-btn-label">Pricing Architecture</span>
+                          <span class="rv-btn-label rv-btn-label-copy" aria-hidden="true">Pricing Architecture</span>
+                        </span>
+                      </span>
+                    </div>
+
+                    <div class="rv-service-card rv-roll-trigger">
+                      <span class="rv-service-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4L18 3a2.1 2.1 0 0 1 3 3l-8 8-4 1Zm7-10 3 3"></path>
+                        </svg>
+                      </span>
+                      <h3>Owner Control Room &amp; POS</h3>
+                      <p>Master color-coded schedule: paid online, partial advance, walk-in cash, maintenance. Three-tap walk-in entry and integrated canteen POS for refreshments.</p>
+                      <ul class="rv-service-tags">
+                        <li>3-Tap Walkin</li>
+                        <li>Canteen Register</li>
+                        <li>Real-Time Ledger</li>
+                      </ul>
+                      <span class="rv-service-card-link" aria-hidden="true">
+                        <span class="rv-btn-content">
+                          <span class="rv-btn-label">Control Room</span>
+                          <span class="rv-btn-label rv-btn-label-copy" aria-hidden="true">Control Room</span>
+                        </span>
+                      </span>
+                    </div>
+
+                    <div class="rv-service-card rv-roll-trigger">
+                      <span class="rv-service-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="5" cy="5" r="2"></circle>
+                          <circle cx="5" cy="19" r="2"></circle>
+                          <circle cx="19" cy="12" r="2"></circle>
+                          <path d="M5 7v10m2-12h3a3 3 0 0 1 3 3v1a3 3 0 0 0 3 3h1M7 19h3a3 3 0 0 0 3-3v-1"></path>
+                        </svg>
+                      </span>
+                      <h3>Tri-Bucket Finance Suite</h3>
+                      <p>Every taka categorized at entry: Running, Managing, or Upgrade. Monthly recurring bills auto-populate, and one click exports a complete CA-ready pack.</p>
+                      <ul class="rv-service-tags">
+                        <li>Trial Balance</li>
+                        <li>Asset Schedules</li>
+                        <li>CA One-Click Pack</li>
+                      </ul>
+                      <span class="rv-service-card-link" aria-hidden="true">
+                        <span class="rv-btn-content">
+                          <span class="rv-btn-label">Finance Suite</span>
+                          <span class="rv-btn-label rv-btn-label-copy" aria-hidden="true">Finance Suite</span>
+                        </span>
+                      </span>
+                    </div>
+
+                    <div class="rv-service-card rv-roll-trigger">
+                      <span class="rv-service-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="9"></circle>
+                          <path d="M12 7v10M8 12h8"></path>
+                        </svg>
+                      </span>
+                      <h3>FC27 Authentic Design Language</h3>
+                      <p>Sampled 1:1 from EA SPORTS FC 27: near-black canvas, signature electric green (#07F468), Cruyff Sans expanded mega caps, and zero gradients.</p>
+                      <ul class="rv-service-tags">
+                        <li>Cruyff Sans</li>
+                        <li>Electric Green</li>
+                        <li>EA Sports Palette</li>
+                      </ul>
+                      <span class="rv-service-card-link" aria-hidden="true">
+                        <span class="rv-btn-content">
+                          <span class="rv-btn-label">Design Language</span>
+                          <span class="rv-btn-label rv-btn-label-copy" aria-hidden="true">Design Language</span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 6. Dual-Lane Infinite Marquee (.rv-clients) -->
+            <section class="rv-clients" aria-label="KickOff Arena Technology and Payment Ecosystem">
+              <p class="rv-clients-label">Powering competitive football with modern infrastructure</p>
+              <div class="rv-clients-marquee">
+                <!-- Lane 1 (Left) -->
+                <div class="rv-clients-lane">
+                  <div class="rv-clients-track">
+                    <div class="rv-marquee-item"><span>Next.js 16</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><img src="assets/images/ko/payments/bkash.svg" alt="bKash" /><span>bKash Direct</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><span>Three.js WebGL</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><img src="assets/images/ko/payments/nagad.svg" alt="Nagad" /><span>Nagad Gateway</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><span>Prisma ORM</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><img src="assets/images/ko/payments/visa.svg" alt="Visa" /><span>Visa International</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><span>EA FC27 System</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><img src="assets/images/ko/payments/mastercard.svg" alt="Mastercard" /><span>Mastercard</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><span>Tailwind CSS v4</span><span class="rv-marquee-diamond">◆</span></div>
+
+                    <!-- Duplicated track for seamless loop -->
+                    <div class="rv-marquee-item" aria-hidden="true"><span>Next.js 16</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><img src="assets/images/ko/payments/bkash.svg" alt="" /><span>bKash Direct</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><span>Three.js WebGL</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><img src="assets/images/ko/payments/nagad.svg" alt="" /><span>Nagad Gateway</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><span>Prisma ORM</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><img src="assets/images/ko/payments/visa.svg" alt="" /><span>Visa International</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><span>EA FC27 System</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><img src="assets/images/ko/payments/mastercard.svg" alt="" /><span>Mastercard</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><span>Tailwind CSS v4</span><span class="rv-marquee-diamond">◆</span></div>
+                  </div>
+                </div>
+
+                <!-- Lane 2 (Reverse / Right) -->
+                <div class="rv-clients-lane rv-reverse">
+                  <div class="rv-clients-track">
+                    <div class="rv-marquee-item"><img src="assets/images/ko/payments/mastercard.svg" alt="Mastercard" /><span>Mastercard</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><span>Cruyff Sans Expanded</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><img src="assets/images/ko/payments/visa.svg" alt="Visa" /><span>Visa</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><span>PostgreSQL</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><img src="assets/images/ko/payments/nagad.svg" alt="Nagad" /><span>Nagad</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><span>Weather API</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><img src="assets/images/ko/payments/bkash.svg" alt="bKash" /><span>bKash</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item"><span>Uttara Floodlit Turf</span><span class="rv-marquee-diamond">◆</span></div>
+
+                    <!-- Duplicated track for seamless loop -->
+                    <div class="rv-marquee-item" aria-hidden="true"><img src="assets/images/ko/payments/mastercard.svg" alt="" /><span>Mastercard</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><span>Cruyff Sans Expanded</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><img src="assets/images/ko/payments/visa.svg" alt="" /><span>Visa</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><span>PostgreSQL</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><img src="assets/images/ko/payments/nagad.svg" alt="" /><span>Nagad</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><span>Weather API</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><img src="assets/images/ko/payments/bkash.svg" alt="" /><span>bKash</span><span class="rv-marquee-diamond">◆</span></div>
+                    <div class="rv-marquee-item" aria-hidden="true"><span>Uttara Floodlit Turf</span><span class="rv-marquee-diamond">◆</span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. Pinned Horizontal Scroll Insights (.rv-pin-spacer) -->
+            <div class="rv-pin-spacer" id="arena-insights">
+              <section class="rv-insights-scroll">
+                <div class="rv-insights-track">
+                  <article class="rv-insight-panel">
+                    <span class="rv-service-number">01 / ZERO-LOGIN FRICTIONLESS BOOKING</span>
+                    <div class="rv-insight-copy">
+                      <h2>Renting football should take <span>less time than lacing boots</span></h2>
+                      <h3>Zero account creation, zero passwords, zero drop-offs</h3>
+                      <p>Dhaka footballers don't want another password. By using phone numbers as identity and delivering an instant digital booking pass, friction drops to zero. A squad books, holds, and confirms in under 60 seconds.</p>
+                    </div>
+                    <svg class="rv-insight-diagram" viewBox="0 0 380 120" fill="none">
+                      <rect x="10" y="20" width="100" height="80" rx="4" fill="#1E1F1E" stroke="rgba(255,255,255,0.1)"></rect>
+                      <text x="60" y="60" fill="#07F468" font-family="CruyffSansExpanded" font-size="16" text-anchor="middle" font-weight="900">0 LOGIN</text>
+                      <path d="M110 60h40" stroke="#07F468" stroke-width="2" stroke-dasharray="4 4"></path>
+                      <rect x="150" y="20" width="100" height="80" rx="4" fill="#1E1F1E" stroke="#07F468"></rect>
+                      <text x="200" y="60" fill="#E7E7E3" font-family="CruyffSansExpanded" font-size="16" text-anchor="middle" font-weight="900">7-MIN HOLD</text>
+                      <path d="M250 60h40" stroke="#07F468" stroke-width="2" stroke-dasharray="4 4"></path>
+                      <rect x="290" y="20" width="80" height="80" rx="4" fill="#07F468"></rect>
+                      <text x="330" y="60" fill="#0C0C0C" font-family="CruyffSansExpanded" font-size="16" text-anchor="middle" font-weight="900">PASS</text>
+                    </svg>
+                    <p class="rv-source-line">Verified Architecture: 7-Minute atomic concurrency lock across all active instances.</p>
+                  </article>
+
+                  <article class="rv-insight-panel">
+                    <span class="rv-service-number">02 / PERISHABLE YIELD ENGINE</span>
+                    <div class="rv-insight-copy">
+                      <h2>Treating floodlit turf <span>like airline seats</span></h2>
+                      <h3>An unsold 8 PM floodlit slot is revenue lost forever</h3>
+                      <p>Dynamic pricing balances high evening demand surges with rainy-day discounts. Multipliers adapt smoothly to booking velocity and rain forecast while remaining strictly bounded by owner-defined floors and ceilings.</p>
+                    </div>
+                    <svg class="rv-insight-diagram" viewBox="0 0 380 120" fill="none">
+                      <path d="M20 100 Q 100 95, 180 70 T 360 25" stroke="#07F468" stroke-width="3" fill="none"></path>
+                      <circle cx="360" cy="25" r="5" fill="#07F468"></circle>
+                      <line x1="20" y1="105" x2="360" y2="105" stroke="rgba(255,255,255,0.1)" stroke-width="1"></line>
+                      <text x="30" y="90" fill="#AFAFAF" font-family="CruyffSansCondensed" font-size="11">RAIN DISCOUNT (-20%)</text>
+                      <text x="240" y="20" fill="#07F468" font-family="CruyffSansCondensed" font-size="11">PEAK SURGE (+35%)</text>
+                    </svg>
+                    <p class="rv-source-line">Live Metric: Yield lifted by 34% through automated slot liquidation.</p>
+                  </article>
+
+                  <article class="rv-insight-panel">
+                    <span class="rv-service-number">03 / REALTIME CONTROL ROOM</span>
+                    <div class="rv-insight-copy">
+                      <h2>One double-entry ledger <span>from pitch to canteen</span></h2>
+                      <h3>Replacing loose phone notes with automated double-entry accounting</h3>
+                      <p>Every match booking, walk-in cash transaction, and canteen refreshment rings up on the same ledger. Expenses sort into Running, Managing, and Upgrade buckets, producing an audited pack for the Chartered Accountant.</p>
+                    </div>
+                    <svg class="rv-insight-diagram" viewBox="0 0 380 120" fill="none">
+                      <rect x="20" y="25" width="100" height="70" rx="4" fill="#1E1F1E" stroke="rgba(255,255,255,0.1)"></rect>
+                      <text x="70" y="55" fill="#E7E7E3" font-family="CruyffSansCondensed" font-size="12" text-anchor="middle">RUNNING</text>
+                      <rect x="140" y="25" width="100" height="70" rx="4" fill="#1E1F1E" stroke="rgba(255,255,255,0.1)"></rect>
+                      <text x="190" y="55" fill="#E7E7E3" font-family="CruyffSansCondensed" font-size="12" text-anchor="middle">MANAGING</text>
+                      <rect x="260" y="25" width="100" height="70" rx="4" fill="#1E1F1E" stroke="rgba(255,255,255,0.1)"></rect>
+                      <text x="310" y="55" fill="#E7E7E3" font-family="CruyffSansCondensed" font-size="12" text-anchor="middle">UPGRADE</text>
+                      <path d="M70 95v15h240v-15" stroke="#07F468" stroke-width="2" fill="none"></path>
+                      <circle cx="190" cy="110" r="4" fill="#07F468"></circle>
+                    </svg>
+                    <p class="rv-source-line">Financial Compliance: Automated trial balance, asset schedules, and expense reports.</p>
+                  </article>
+                </div>
+              </section>
+            </div>
+
+            <!-- 8. 4-Step Interactive Process Timeline (.rv-process) -->
+            <section class="rv-process rv-wrap rv-section-space" id="arena-process">
+              <h2 class="rv-process-heading">How a match <span>gets booked</span></h2>
+              <div class="rv-steps">
+                <div class="rv-steps-track">
+                  <span class="rv-step-node active">1</span>
+                  <span class="rv-step-node">2</span>
+                  <span class="rv-step-node">3</span>
+                  <span class="rv-step-node">4</span>
+                </div>
+                <div class="rv-steps-grid">
+                  <article class="rv-step-card">
+                    <span class="rv-step-mobile-num">01</span>
+                    <h3>Pick date &amp; slot</h3>
+                    <p>Scan the 14-day live calendar with honest real-time prices and weather badges. Choose 60 or 90-minute blocks.</p>
+                  </article>
+                  <article class="rv-step-card">
+                    <span class="rv-step-mobile-num">02</span>
+                    <h3>7-minute free hold</h3>
+                    <p>Tap your slot and it freezes instantly across all devices. An overhead timer runs while you confirm with the squad.</p>
+                  </article>
+                  <article class="rv-step-card">
+                    <span class="rv-step-mobile-num">03</span>
+                    <h3>Hold-to-pay via MFS</h3>
+                    <p>Enter name and phone number. Choose bKash, Nagad, Visa or Mastercard, and confirm with an anti-slip hold-to-pay button.</p>
+                  </article>
+                  <article class="rv-step-card">
+                    <span class="rv-step-mobile-num">04</span>
+                    <h3>Receive gate pass</h3>
+                    <p>Instant SMS receipt and digital entry pass generated with booking reference. Walk straight onto the turf ready for kickoff.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <!-- 9. Full-Bleed Parallax Cover Image (.rv-cover-image) -->
+            <div class="rv-cover-image">
+              <img src="assets/images/turf-night.png" alt="KickOff Arena floodlit pitch at night in Uttara, Dhaka" loading="lazy" />
+            </div>
+
+            <!-- 10. Architectural Footer (.rv-footer) -->
+            <footer class="rv-footer">
+              <div class="rv-wrap">
+                <p class="rv-footer-lead">
+                  <a href="#contact" data-close-win>Book your next match</a><br />
+                  under the floodlights <span>in Uttara, Dhaka.</span>
+                </p>
+                <div class="rv-footer-grid">
+                  <div>
+                    <span class="rv-footer-eyebrow">VENUE LOCATION</span>
+                    <p>KickOff Arena Turf<br />Sector 11, Uttara, Dhaka 1230<br />Open 24/7 with LED Floodlights</p>
+                  </div>
+                  <div>
+                    <span class="rv-footer-eyebrow">TECHNOLOGY STACK</span>
+                    <nav class="rv-footer-nav">
+                      <a>Next.js 16 &amp; React 19</a>
+                      <a>Three.js WebGL Engine</a>
+                      <a>Prisma &amp; PostgreSQL</a>
+                      <a>bKash &amp; Nagad MFS</a>
+                      <a>Tailwind CSS v4 &amp; FC27 Tokens</a>
+                    </nav>
+                  </div>
+                  <div>
+                    <span class="rv-footer-eyebrow">DIRECT CONTACT</span>
+                    <nav class="rv-footer-nav">
+                      <a href="tel:+8801700000000">+880 1700 000000</a>
+                      <a href="mailto:play@kickoffarena.bd">play@kickoffarena.bd</a>
+                      <p>Booking assistance &amp; tournament inquiries available 24/7.</p>
+                    </nav>
+                  </div>
+                </div>
+                <div class="rv-footer-bottom">
+                  <span>&copy; 2026 KickOff Arena. Designed with FC27 Authentic System.</span>
+                  <span>Zero external CDNs · 100% Offline Capable · 60fps</span>
+                </div>
+              </div>
+            </footer>
+          </div>
         </article>
       </section>
 
@@ -2107,6 +2448,7 @@ c4 26 5 51 4 56 -2 6 -28 -2 -56 -17z"/>
     <script src="js/contact.js" defer></script>
     <script src="js/cursor.js" defer></script>
   <script src="js/works.js" defer></script>
+  <script src="js/kickoff.js" defer></script>
 </body>
 
 </html>
