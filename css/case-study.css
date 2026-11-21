@@ -748,3 +748,119 @@
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   APPLYKIT ARCHITECTURE DIAGRAM (60 FPS SCROLL-TRIGGERED GPU PIPELINE)
+   ========================================================================== */
+.ak-arch-card {
+  width: 100%;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  background: #ffffff;
+  border: 1px solid var(--rule, rgba(10, 10, 10, 0.14));
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 16px 44px -10px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.03);
+  contain: paint layout;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.ak-arch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  background: #fafaf9;
+  border-bottom: 1px solid var(--rule, rgba(10, 10, 10, 0.10));
+}
+
+.ak-arch-badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #111111;
+  text-transform: uppercase;
+}
+
+.ak-arch-meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.ak-arch-viewport {
+  position: relative;
+  width: 100%;
+  padding: 8px 12px 14px 12px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.ak-arch-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+
+/* Staggered entrance for nodes when scroll-triggered */
+.ak-node-group {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+  transform: translateX(-16px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ak-node-group:nth-child(1) { transition-delay: 0.05s; }
+.ak-node-group:nth-child(2) { transition-delay: 0.12s; }
+.ak-node-group:nth-child(3) { transition-delay: 0.18s; }
+.ak-node-group:nth-child(4) {
+  transform: translateX(16px);
+  transition-delay: 0.25s;
+}
+.ak-node-group:nth-child(5) {
+  transform: translateX(16px);
+  transition-delay: 0.32s;
+}
+
+.ak-arch-card.is-in-view .ak-node-group {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Core concentric rings reveal */
+.ak-arch-core {
+  transform-origin: 410px 300px;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s, opacity 0.5s ease 0.15s;
+  will-change: transform, opacity;
+}
+
+.ak-arch-card.is-in-view .ak-arch-core {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Flow Packet GPU Animation */
+.ak-arch-packet {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Interactive Hover Feedback on Nodes */
+.ak-node-group:hover rect {
+  stroke-width: 2.2;
+  stroke: #E85C3B;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.ak-node-group:hover text {
+  fill: #E85C3B;
+  transition: fill 0.2s ease;
+}

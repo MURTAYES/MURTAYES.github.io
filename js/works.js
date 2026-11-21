@@ -198,6 +198,7 @@
 
       win.style.visibility = "";
       win.classList.add("settled");
+      setTimeout(initApplyKitArchScroll, 120);
       current = k;
 
       // Trigger inner reveals

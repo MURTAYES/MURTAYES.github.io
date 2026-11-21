@@ -1177,6 +1177,112 @@ c4 26 5 51 4 56 -2 6 -28 -2 -56 -17z"/>
                 <p>Skipped fields stay empty, so it's obvious what still needs you.</p>
               </div>
             </div>
+          </section>
+
+          
+          <!-- ================= 04. SYSTEM ARCHITECTURE (SCROLL-TRIGGERED 60 FPS) ================= -->
+          <section class="cs-section cs-diagram-section" id="applykit-architecture">
+            <div class="cs-rule" aria-hidden="true"></div>
+            <div class="cs-grid">
+              <h2 class="cs-subhead">System Architecture</h2>
+              <p class="cs-body">A deterministic agentic pipeline: converging unstructured data inputs, executing local label matching, and verifying safe DOM mutation events.</p>
+            </div>
+
+            <div class="ak-arch-card" data-arch-card>
+              <div class="ak-arch-header">
+                <span class="ak-arch-badge">MANIFEST V3 AGENT PIPELINE</span>
+                <span class="ak-arch-meta">60 FPS SCROLL-TRIGGERED ARCHITECTURE</span>
+              </div>
+              <div class="ak-arch-viewport">
+                <svg viewBox="0 0 920 600" class="ak-arch-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <pattern id="ak-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.038)" stroke-width="1" />
+                    </pattern>
+                    <!-- Orbital Motion for Agent Ring -->
+                    <path id="ak-orbit-path" d="M 410 235 A 65 65 0 1 1 409.9 235 Z" fill="none" />
+                    <!-- Pipeline Flow Path from Inputs through Approval to Out -->
+                    <path id="ak-pipeline-path" d="M 210 127.5 C 290 127.5, 275 300, 320 300 H 475 H 580 H 705 H 760 H 845" fill="none" />
+                  </defs>
+
+                  <!-- 1. Background Grid Paper -->
+                  <rect width="100%" height="100%" fill="url(#ak-grid)" />
+
+                  <!-- 2. Blueprint Wireframe Backdrop -->
+                  <g class="ak-arch-blueprint">
+                    <rect x="90" y="45" width="750" height="510" rx="2" fill="none" stroke="#e5e7eb" stroke-width="1.2" />
+                    <line x1="90" y1="105" x2="840" y2="105" stroke="#e5e7eb" stroke-width="1" />
+                    <rect x="115" y="65" width="115" height="22" rx="2" fill="none" stroke="#d1d5db" stroke-width="1" />
+                    <line x1="680" y1="76" x2="810" y2="76" stroke="#e5e7eb" stroke-width="2" />
+                    <line x1="115" y1="130" x2="815" y2="480" stroke="#f1f3f5" stroke-width="1" />
+                    <line x1="115" y1="480" x2="815" y2="130" stroke="#f1f3f5" stroke-width="1" />
+                    <rect x="115" y="360" width="200" height="150" fill="none" stroke="#e5e7eb" stroke-width="1" />
+                    <rect x="340" y="360" width="200" height="150" fill="none" stroke="#e5e7eb" stroke-width="1" />
+                    <rect x="565" y="360" width="250" height="150" fill="none" stroke="#e5e7eb" stroke-width="1" />
+                  </g>
+
+                  <!-- 3. Foreground Bus Paths (Animated via Scroll Scrub & CSS) -->
+                  <g class="ak-arch-paths">
+                    <path class="ak-arch-path-draw" d="M 210 127.5 C 290 127.5, 275 300, 320 300" fill="none" stroke="#111111" stroke-width="1.8" />
+                    <path class="ak-arch-path-draw" d="M 210 300 H 320" fill="none" stroke="#111111" stroke-width="1.8" />
+                    <path class="ak-arch-path-draw" d="M 210 472.5 C 290 472.5, 275 300, 320 300" fill="none" stroke="#111111" stroke-width="1.8" />
+                    <path class="ak-arch-path-draw" d="M 475 300 H 580" fill="none" stroke="#111111" stroke-width="1.8" />
+                    <path class="ak-arch-path-draw" d="M 705 300 H 760" fill="none" stroke="#111111" stroke-width="1.8" />
+                  </g>
+
+                  <!-- 4. Concentric Circles (Agents Core) -->
+                  <g class="ak-arch-core">
+                    <circle cx="410" cy="300" r="105" fill="none" stroke="#111111" stroke-width="1.8" />
+                    <circle cx="410" cy="300" r="65" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+                    <text x="410" y="306" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="14" font-weight="600" letter-spacing="0.1em" fill="#111111">AGENTS</text>
+                  </g>
+
+                  <!-- 5. 60 FPS Flow Packets (Orange Focal Accents) -->
+                  <g class="ak-arch-packets">
+                    <!-- Orbital Packet around Agents Ring -->
+                    <circle r="7" fill="#E85C3B" class="ak-arch-packet" filter="drop-shadow(0 2px 6px rgba(232, 92, 59, 0.45))">
+                      <animateMotion dur="4s" repeatCount="indefinite">
+                        <mpath href="#ak-orbit-path" />
+                      </animateMotion>
+                    </circle>
+                    <!-- Pipeline Packet traversing Approvals -->
+                    <circle r="7" fill="#E85C3B" class="ak-arch-packet" filter="drop-shadow(0 2px 6px rgba(232, 92, 59, 0.45))">
+                      <animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite">
+                        <mpath href="#ak-pipeline-path" />
+                      </animateMotion>
+                    </circle>
+                  </g>
+
+                  <!-- 6. Foreground Technical Nodes (Crisp Rectangular Labels) -->
+                  <g class="ak-arch-nodes">
+                    <!-- Box 1: INPUT · EMAIL -->
+                    <g class="ak-node-group">
+                      <rect x="50" y="100" width="160" height="55" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+                      <text x="130" y="133" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="12.5" font-weight="600" letter-spacing="0.08em" fill="#111111">INPUT · EMAIL</text>
+                    </g>
+                    <!-- Box 2: INPUT · FORMS -->
+                    <g class="ak-node-group">
+                      <rect x="50" y="272.5" width="160" height="55" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+                      <text x="130" y="305.5" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="12.5" font-weight="600" letter-spacing="0.08em" fill="#111111">INPUT · FORMS</text>
+                    </g>
+                    <!-- Box 3: INPUT · DATA -->
+                    <g class="ak-node-group">
+                      <rect x="50" y="445" width="160" height="55" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+                      <text x="130" y="478" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="12.5" font-weight="600" letter-spacing="0.08em" fill="#111111">INPUT · DATA</text>
+                    </g>
+                    <!-- Box 4: APPROVE -->
+                    <g class="ak-node-group">
+                      <rect x="580" y="250" width="125" height="100" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+                      <text x="642.5" y="306" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="13" font-weight="600" letter-spacing="0.1em" fill="#111111">APPROVE</text>
+                    </g>
+                    <!-- Box 5: OUT -->
+                    <g class="ak-node-group">
+                      <rect x="760" y="250" width="85" height="100" fill="#ffffff" stroke="#111111" stroke-width="1.8" />
+                      <text x="802.5" y="306" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="13" font-weight="600" letter-spacing="0.1em" fill="#111111">OUT</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
             </div>
           </section>
 
