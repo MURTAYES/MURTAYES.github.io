@@ -127,57 +127,68 @@
     render();
 
     // --------------------------------------------------------------------------
-    // White -> Black -> White Viewport Scrub Engine
-    // Smooth, 60fps GPU-accelerated transition as #building enters and exits
+    // White -> Black -> White Continuous Scroll-Scrub Engine
+    // 60fps / 120fps direct hardware scrub: dark screen smoothly comes with scroll
+    // and returns to white with scroll, with zero timer lag or abrupt jumping.
     // --------------------------------------------------------------------------
     var BODY_DARK_CLASS = "is-dark";
-
-    function setDarkMode(activar) {
-      var body = document.body;
-      if (activar === body.classList.contains(BODY_DARK_CLASS)) {
-        return;
-      }
-      if (activar) {
-        body.classList.add(BODY_DARK_CLASS);
-      } else {
-        body.classList.remove(BODY_DARK_CLASS);
-      }
-    }
 
     function updateThemeOnScroll() {
       var rect = section.getBoundingClientRect();
       var vh = window.innerHeight || document.documentElement.clientHeight;
-      var isDark = document.body.classList.contains(BODY_DARK_CLASS);
 
-      // Smooth trigger window with graceful hysteresis:
-      // Enter dark when section top enters upper viewport (<= 75% vh) and bottom is still in view (>= 80px)
-      // Exit dark when section top scrolls out below (>= 85% vh) or bottom scrolls out above (<= 60px)
-      var shouldBeDark;
-      if (isDark) {
-        shouldBeDark = rect.top < vh * 0.85 && rect.bottom > 60;
-      } else {
-        shouldBeDark = rect.top <= vh * 0.75 && rect.bottom >= 120;
+      // Enter window: as #building enters viewport from below (rect.top: vh -> vh * 0.25)
+      var enterSpan = vh * 0.75;
+      var enterProgress = clamp((vh - rect.top) / enterSpan, 0, 1);
+
+      // Exit window: as #building leaves viewport above (rect.bottom: vh * 0.75 -> 0)
+      var exitSpan = vh * 0.75;
+      var exitProgress = clamp(rect.bottom / exitSpan, 0, 1);
+
+      // Raw darkness factor: 0.0 (pure white) to 1.0 (pure black)
+      var rawDarkness = Math.min(enterProgress, exitProgress);
+
+      // Smooth cosine curve for velvet-soft transitions
+      var k = 0.5 - 0.5 * Math.cos(rawDarkness * Math.PI);
+
+      // Exact color interpolation:
+      // White: rgb(255, 255, 255) / text rgb(18, 18, 19)
+      // Dark:  rgb(1, 1, 1)       / text rgb(255, 255, 255)
+      var bgVal = Math.round(255 + (1 - 255) * k);
+      var textVal = Math.round(18 + (255 - 18) * k);
+      var mutedR = Math.round(100 + (148 - 100) * k);
+      var mutedG = Math.round(116 + (163 - 116) * k);
+      var mutedB = Math.round(139 + (184 - 139) * k);
+      var borderAlpha = (0.08 + 0.08 * k).toFixed(3);
+
+      var bgRgb = "rgb(" + bgVal + "," + bgVal + "," + bgVal + ")";
+      var textRgb = "rgb(" + textVal + "," + textVal + "," + textVal + ")";
+      var mutedRgb = "rgb(" + mutedR + "," + mutedG + "," + mutedB + ")";
+      var borderRgb = "rgba(" + (k > 0.5 ? "255,255,255," : "0,0,0,") + borderAlpha + ")";
+
+      // Update CSS custom properties in real time
+      var rootStyle = document.documentElement.style;
+      rootStyle.setProperty("--page-bg", bgRgb);
+      rootStyle.setProperty("--page-text", textRgb);
+      rootStyle.setProperty("--page-muted", mutedRgb);
+      rootStyle.setProperty("--border-subtle", borderRgb);
+
+      document.body.style.backgroundColor = bgRgb;
+      document.body.style.color = textRgb;
+
+      // Synchronize .is-dark class at 45% midpoint for icons, logo & cursor
+      var isDark = k > 0.45;
+      if (isDark !== document.body.classList.contains(BODY_DARK_CLASS)) {
+        if (isDark) {
+          document.body.classList.add(BODY_DARK_CLASS);
+        } else {
+          document.body.classList.remove(BODY_DARK_CLASS);
+        }
       }
-
-      setDarkMode(shouldBeDark);
     }
 
     // Initial theme check
     updateThemeOnScroll();
-
-    if ("IntersectionObserver" in window) {
-      var darkThemeObserver = new IntersectionObserver(
-        function () {
-          updateThemeOnScroll();
-        },
-        {
-          root: null,
-          threshold: [0, 0.1, 0.25, 0.5, 0.75, 1.0]
-        }
-      );
-
-      darkThemeObserver.observe(section);
-    }
 
     // Connect Dossier Quick Jump Links to Selected Works Folders
     const dossierLinks = section.querySelectorAll(".js-dossier-jump");

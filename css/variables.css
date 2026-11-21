@@ -160,7 +160,6 @@ html {
   color: var(--page-text);
   scroll-behavior: auto;
   overflow-x: clip;
-  transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.is--scroll-locked,
@@ -177,7 +176,6 @@ body {
   line-height: 1.4;
   overflow-x: clip;
   position: relative;
-  transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Dynamic Dark Mode Theme Transition (Exact onlines.com.ar Architecture) */

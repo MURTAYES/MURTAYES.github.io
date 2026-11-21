@@ -20,11 +20,10 @@
   height: calc(100vh - var(--hh));
   height: calc(100svh - var(--hh));
   font-size: clamp(10px, min(1.18vw, calc((100svh - var(--hh)) / 44)), 15.5px);
-  background: #ffffff;
+  background: var(--page-bg, #ffffff);
   touch-action: pan-y;
   user-select: none;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Dotted Line Grid (Architectural ~56px size) */
