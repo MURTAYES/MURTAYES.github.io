@@ -61,7 +61,7 @@
 #canvas .title-wrap {
   position: relative;
   padding: 0 .04em;
-  font-size: clamp(24px, min(5vw, calc((100svh - var(--hh)) * .11)), 60px);
+  font-size: clamp(34px, min(6.8vw, calc((100svh - var(--hh)) * .15)), 88px);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -173,7 +173,7 @@
   line-height: 1.15;
 }
 #canvas .bd-card-badge {
-  font-size: .55em;
+  font-size: .7em;
   font-weight: 700;
   letter-spacing: .08em;
   color: #64748b;
