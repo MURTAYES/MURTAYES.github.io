@@ -13,6 +13,9 @@
   <link rel="alternate icon" href="assets/images/logo.svg">
   <link rel="apple-touch-icon" href="assets/images/logo.svg">
 
+  <!-- High-Priority Hero Visual Preload (WebP 49KB) -->
+  <link rel="preload" as="image" href="assets/images/hero.webp" type="image/webp" fetchpriority="high">
+
   <!-- Local Typography (@font-face from /fonts) -->
   <link rel="stylesheet" href="css/fonts.css">
 
@@ -153,9 +156,12 @@
           <div class="hero-silhouette__glow"></div>
         </div>
 
-        <!-- Silhouette Figure Cutout (assets/images/hero.png) -->
+        <!-- Silhouette Figure Cutout (assets/images/hero.webp with PNG fallback) -->
         <div class="hero-silhouette__figure-wrap" aria-hidden="true">
-          <img src="assets/images/hero.png" alt="Samnun Murtayes Silhouette" class="hero-silhouette__figure" loading="eager">
+          <picture>
+            <source srcset="assets/images/hero.webp" type="image/webp">
+            <img src="assets/images/hero.png" alt="Samnun Murtayes Silhouette" class="hero-silhouette__figure" fetchpriority="high" loading="eager" decoding="async" width="2108" height="2016">
+          </picture>
         </div>
 
         <!-- Foreground Editorial Content -->

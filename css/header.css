@@ -691,6 +691,13 @@ body.menu-open .site-menu-overlay [data-menu-item] {
   user-select: none;
 }
 
+.hero-silhouette__figure-wrap picture {
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
 .hero-silhouette__figure {
   display: block;
   height: 100%;
