@@ -81,36 +81,60 @@
   letter-spacing: -.045em;
   color: var(--green); /* Bangladesh green */
 }
-#canvas .sel {
+/* Figma Selection Bounding Box around Title */
+#canvas .home-hero__seleccion {
   position: absolute;
-  inset: -.04em -.04em .04em;
-  border: 1.5px solid var(--green);
-  opacity: 0;
-  transition: opacity .3s;
+  inset: -0.05em -0.08em !important;
+  left: -0.08em !important;
+  top: -0.05em !important;
+  right: -0.08em !important;
+  bottom: -0.05em !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
   pointer-events: none;
+  z-index: 2;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
-#canvas .title-wrap:hover .sel {
-  opacity: .5;
-}
-#canvas .title-wrap.is-selected .sel,
-#canvas .title-wrap:focus-visible .sel {
+
+#canvas .home-hero__seleccion.is-selected,
+#canvas .title-wrap.is-selected .home-hero__seleccion,
+#canvas .title-wrap:hover .home-hero__seleccion,
+#canvas .title-wrap:focus-visible .home-hero__seleccion {
   opacity: 1;
 }
-#canvas .sel i {
+
+#canvas .home-hero__seleccion-borde {
   position: absolute;
-  width: 7px;
-  height: 7px;
-  background: #ffffff;
-  border: 1.5px solid var(--green);
+  inset: 0;
+  border: 1px dashed rgba(18, 18, 19, 0.25);
+  overflow: visible;
   border-radius: 2px;
-  translate: -50% -50%;
 }
-#canvas .sel .tl { left: 0; top: 0; }
-#canvas .sel .tc { left: 50%; top: 0; }
-#canvas .sel .tr { left: 100%; top: 0; }
-#canvas .sel .bl { left: 0; top: 100%; }
-#canvas .sel .bc { left: 50%; top: 100%; }
-#canvas .sel .br { left: 100%; top: 100%; }
+
+#canvas .home-hero__handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border: 1px solid rgba(18, 18, 19, 0.35);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+#canvas .home-hero__handle--tl { top: -5px; left: -5px; }
+#canvas .home-hero__handle--tr { top: -5px; right: -5px; }
+#canvas .home-hero__handle--tc { top: -5px; left: 50%; margin-left: -4.5px; }
+#canvas .home-hero__handle--bl { bottom: -5px; left: -5px; }
+#canvas .home-hero__handle--br { bottom: -5px; right: -5px; }
+#canvas .home-hero__handle--bc { bottom: -5px; left: 50%; margin-left: -4.5px; }
+
+#canvas .sel {
+  display: none;
+}
 
 /* Intro visibility */
 .js #canvas .grid { opacity: 0; transition: opacity 1.4s; }

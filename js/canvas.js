@@ -91,6 +91,8 @@
           try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
         }
         wrap.classList.add("is-selected", "is-dragging");
+        const selBox = wrap.querySelector(".js-home-hero-seleccion");
+        if (selBox) selBox.classList.add("is-selected");
       });
 
       wrap.addEventListener("pointermove", (e) => {
@@ -115,6 +117,8 @@
       hero.addEventListener("pointerdown", (e) => {
         if (!wrap.contains(e.target)) {
           wrap.classList.remove("is-selected");
+          const selBox = wrap.querySelector(".js-home-hero-seleccion");
+          if (selBox) selBox.classList.remove("is-selected");
         }
       });
     }
@@ -534,7 +538,13 @@
         )
       );
       setTimeout(
-        () => wrap && wrap.classList.add("is-selected"),
+        () => {
+          if (wrap) {
+            wrap.classList.add("is-selected");
+            const selBox = wrap.querySelector(".js-home-hero-seleccion");
+            if (selBox) selBox.classList.add("is-selected");
+          }
+        },
         reduce ? 0 : 900
       );
       // Initial counter run
