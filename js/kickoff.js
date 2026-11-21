@@ -17,19 +17,7 @@
     const scrollContainer = page.closest(".cs-article") || page;
     const isReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // 1. Header Sticky Scroll State
-    const header = page.querySelector(".rv-header");
-    function updateHeader() {
-      if (!header) return;
-      const st = scrollContainer.scrollTop || window.scrollY || 0;
-      if (st > 24) {
-        header.classList.add("rv-is-scrolled");
-      } else {
-        header.classList.remove("rv-is-scrolled");
-      }
-    }
-
-    // 2. Ink Word Reveal Animation
+    // 1. Ink Word Reveal Animation
     const inkWords = Array.from(page.querySelectorAll("[data-ink-word]"));
     const statementSec = page.querySelector(".rv-statement");
 
@@ -57,7 +45,7 @@
       });
     }
 
-    // 3. Hero Reel FLIP Scroll Morph
+    // 2. Hero Reel FLIP Scroll Morph
     const heroReelSlot = page.querySelector(".rv-hero-reel-slot");
     const wideMedia = page.querySelector(".rv-wide-media");
     const reelFrame = page.querySelector(".rv-reel-frame");
@@ -101,29 +89,40 @@
       }
     }
 
-    // 4. Pinned Horizontal Insights Scroll
-    const pinSpacer = page.querySelector(".rv-pin-spacer");
-    const insightsTrack = page.querySelector(".rv-insights-track");
+    // 3. Scroll Effect for Featured Showcase Cards
+    const showcaseCards = Array.from(page.querySelectorAll(".js-showcase-card"));
 
-    function updateInsightsScroll() {
-      if (!pinSpacer || !insightsTrack || isReduced) return;
-      const pRect = pinSpacer.getBoundingClientRect();
+    function updateShowcaseCards() {
+      if (!showcaseCards.length || isReduced) return;
       const cRect = scrollContainer.getBoundingClientRect();
-      const relativeTop = pRect.top - cRect.top;
-      const maxScroll = pRect.height - cRect.height;
+      const vh = cRect.height || window.innerHeight;
 
-      if (maxScroll <= 0) return;
+      showcaseCards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const relativeTop = rect.top - cRect.top;
 
-      const progress = clamp(-relativeTop / maxScroll, 0, 1);
-      const trackWidth = insightsTrack.scrollWidth;
-      const viewportWidth = cRect.width;
-      const travel = Math.max(0, trackWidth - viewportWidth + 60);
+        // Progress from when card enters viewport bottom to when it leaves top (0 to 1)
+        const progress = clamp((vh - relativeTop) / (vh + rect.height), 0, 1);
 
-      const tx = -progress * travel;
-      insightsTrack.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
+        // Subtle staggered parallax shift: outer cards shift slightly relative to center
+        const shifts = [-16, 0, 16];
+        const yShift = (progress - 0.5) * shifts[idx];
+
+        // Kinetic elevation curve
+        const scale = 0.97 + Math.sin(progress * Math.PI) * 0.03;
+
+        // Parallax depth on inner image
+        const img = card.querySelector(".rv-project-media img");
+        if (img) {
+          const imgY = (progress - 0.5) * -20;
+          img.style.transform = `scale(1.06) translateY(${imgY.toFixed(1)}px)`;
+        }
+
+        card.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      });
     }
 
-    // 5. 4-Step Process Timeline
+    // 4. 4-Step Process Timeline
     const processSec = page.querySelector(".rv-process");
     const stepNodes = Array.from(page.querySelectorAll(".rv-step-node"));
 
@@ -146,7 +145,7 @@
       });
     }
 
-    // 6. Cover Image Parallax Expand
+    // 5. Cover Image Parallax Expand
     const coverImage = page.querySelector(".rv-cover-image img");
     function updateCoverParallax() {
       if (!coverImage || isReduced) return;
@@ -166,10 +165,9 @@
       if (isTicking) return;
       isTicking = true;
       requestAnimationFrame(() => {
-        updateHeader();
         updateInkWords();
         updateReelMorph();
-        updateInsightsScroll();
+        updateShowcaseCards();
         updateProcessTimeline();
         updateCoverParallax();
         isTicking = false;

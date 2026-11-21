@@ -1,6 +1,6 @@
 /* ==========================================================================
-   KICKOFF ARENA — FC27 AUTHENTIC DIGITAL REVO ARCHITECTURE
-   Extracted 1:1 from EA SPORTS FC 27 & Digital Revo System
+   KICKOFF ARENA — FC27 AUTHENTIC ARCHITECTURE
+   Extracted 1:1 from EA SPORTS FC 27 & Modern Showcase Architecture
    Zero External Dependencies · 60fps GPU Hardware Accelerated · Full Offline
    ========================================================================== */
 
@@ -137,48 +137,6 @@
   border-radius: 8px;
 }
 
-#win-kickoff .ko-header-meta-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-#win-kickoff .ko-eyebrow-pill {
-  font-family: var(--rv-font-condensed);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--rv-accent);
-  background: rgba(7, 244, 104, 0.08);
-  border: 1px solid rgba(7, 244, 104, 0.25);
-  padding: 4px 10px;
-  border-radius: 9999px;
-  display: inline-block;
-}
-
-#win-kickoff .ko-status-live {
-  font-family: var(--rv-font-condensed);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--rv-ink-muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-transform: uppercase;
-}
-
-#win-kickoff .ko-pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--rv-accent);
-  box-shadow: 0 0 8px var(--rv-accent);
-  display: inline-block;
-}
-
 #win-kickoff .cs-summary {
   color: var(--rv-ink-muted) !important;
   font-family: var(--rv-font-body);
@@ -227,8 +185,8 @@
 }
 
 .rv-section-space {
-  padding-top: clamp(4rem, 8vh, 7.5rem);
-  padding-bottom: clamp(4rem, 8vh, 7.5rem);
+  padding-top: clamp(3.5rem, 7vh, 6.5rem);
+  padding-bottom: clamp(3.5rem, 7vh, 6.5rem);
 }
 
 /* --------------------------------------------------------------------------
@@ -314,133 +272,12 @@
   background-color: rgba(7, 244, 104, 0.05);
 }
 
-.rv-btn-underline {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--rv-font-condensed);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--rv-ink);
-  text-decoration: none;
-  padding-bottom: 4px;
-}
-
-.rv-btn-underline::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 2px;
-  background-color: var(--rv-accent);
-  transform-origin: right center;
-  transform: scaleX(0);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rv-btn-underline:hover::after,
-.rv-btn-underline:focus-visible::after {
-  transform-origin: left center;
-  transform: scaleX(1);
-}
-
 /* --------------------------------------------------------------------------
-   4. Sticky Frosted Header (.rv-header)
-   -------------------------------------------------------------------------- */
-.rv-header {
-  position: sticky;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-  background-color: rgba(23, 26, 41, 0.65);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid transparent;
-  transition: padding 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.rv-header.rv-is-scrolled {
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  background-color: rgba(23, 26, 41, 0.94);
-  border-bottom-color: var(--rv-border);
-}
-
-.rv-header-left {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.rv-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  color: var(--rv-ink);
-}
-
-.rv-logo-img {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--rv-radius);
-  object-fit: contain;
-}
-
-.rv-logo-text {
-  font-family: var(--rv-font-display);
-  font-weight: 900;
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.rv-logo-text span {
-  color: var(--rv-accent);
-}
-
-.rv-nav {
-  display: none;
-  align-items: center;
-  gap: 2rem;
-}
-
-@media (min-width: 860px) {
-  .rv-nav {
-    display: flex;
-  }
-}
-
-.rv-nav a {
-  font-family: var(--rv-font-condensed);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--rv-ink-muted);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.rv-nav a:hover {
-  color: var(--rv-accent);
-}
-
-/* --------------------------------------------------------------------------
-   5. Hero & Scroll-Linked Media Morph (.reel-stage.is-linked)
+   4. Hero & Scroll-Linked Media Morph (.reel-stage.is-linked)
    -------------------------------------------------------------------------- */
 .rv-reel-stage {
   position: relative;
-  padding-top: clamp(2.5rem, 5vh, 4.5rem);
+  padding-top: clamp(1.5rem, 3vh, 3rem);
   padding-bottom: clamp(2rem, 4vh, 4rem);
 }
 
@@ -520,7 +357,6 @@
   display: block;
 }
 
-/* Wide Media Stage */
 .rv-wide-media {
   position: relative;
   width: 100%;
@@ -551,7 +387,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. Statement & 5-Point Pillars (.rv-statement)
+   5. Statement & 5-Point Pillars (.rv-statement)
    -------------------------------------------------------------------------- */
 .rv-statement {
   position: relative;
@@ -660,7 +496,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   7. Featured Showcase Grid (.rv-featured)
+   6. Featured Showcase Grid & Scroll Effect (.rv-featured)
    -------------------------------------------------------------------------- */
 .rv-featured {
   position: relative;
@@ -670,7 +506,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  margin-bottom: 2.5rem;
+  perspective: 1200px;
 }
 
 @media (min-width: 768px) {
@@ -688,12 +524,12 @@
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.15s ease-out;
+  will-change: transform;
 }
 
 .rv-project-card:hover {
   border-color: var(--rv-accent);
-  transform: translateY(-4px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -705,17 +541,12 @@
   background-color: var(--rv-black);
 }
 
-.rv-project-media img,
-.rv-project-media video {
+.rv-project-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rv-project-card:hover .rv-project-media img,
-.rv-project-card:hover .rv-project-media video {
-  transform: scale(1.05);
+  will-change: transform;
+  transition: transform 0.15s ease-out;
 }
 
 .rv-project-meta {
@@ -744,251 +575,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   8. Bento Capabilities Grid & Isometric SVG (.rv-services)
-   -------------------------------------------------------------------------- */
-.rv-services {
-  position: relative;
-  background-color: var(--rv-black);
-  border-top: 1px solid var(--rv-border);
-  border-bottom: 1px solid var(--rv-border);
-  padding-top: clamp(4rem, 8vh, 7rem);
-  padding-bottom: clamp(4rem, 8vh, 7rem);
-}
-
-.rv-services-heading {
-  font-family: var(--rv-font-display);
-  font-size: clamp(2rem, 4.5vw, 4rem);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--rv-ink);
-  margin-bottom: 3rem;
-}
-
-.rv-services-heading span {
-  color: var(--rv-accent);
-}
-
-.rv-service-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-@media (min-width: 960px) {
-  .rv-service-grid {
-    grid-template-columns: 1.1fr 1fr;
-  }
-}
-
-.rv-service-right-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .rv-service-right-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.rv-service-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--rv-surface);
-  border: 1px solid var(--rv-border);
-  border-radius: var(--rv-radius);
-  padding: 2rem;
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.rv-service-card:hover {
-  border-color: var(--rv-accent);
-  background-color: #232523;
-}
-
-.rv-service-card-featured {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.rv-service-card-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--rv-radius);
-  background-color: rgba(7, 244, 104, 0.08);
-  color: var(--rv-accent);
-  margin-bottom: 1.25rem;
-}
-
-.rv-service-card h3 {
-  font-family: var(--rv-font-condensed);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--rv-ink);
-  margin: 0 0 0.75rem 0;
-}
-
-.rv-service-card p {
-  font-family: var(--rv-font-body);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--rv-ink-muted);
-  margin: 0 0 1.5rem 0;
-}
-
-.rv-service-tags {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.5rem 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.rv-service-tags li {
-  font-family: var(--rv-font-condensed);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--rv-ink-muted);
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--rv-border);
-  padding: 0.3rem 0.65rem;
-  border-radius: var(--rv-radius);
-}
-
-.rv-service-card-link {
-  font-family: var(--rv-font-condensed);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--rv-accent);
-  margin-top: auto;
-}
-
-/* 3-Layer Isometric 3D SVG Motion */
-.rv-platform-motion {
-  display: block;
-  width: 100%;
-  max-width: 380px;
-  margin: 1.5rem auto;
-  pointer-events: none;
-}
-
-.rv-platform-motion svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.rv-platform-plane {
-  fill: #151616;
-  stroke: var(--rv-border);
-  stroke-width: 1.5;
-}
-
-.rv-platform-edge {
-  fill: none;
-  stroke: var(--rv-border);
-  stroke-width: 1.5;
-}
-
-.rv-platform-guide {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.06);
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-}
-
-.rv-platform-shadow {
-  fill: rgba(0, 0, 0, 0.45);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rv-platform-window {
-  fill: rgba(7, 244, 104, 0.08);
-  stroke: var(--rv-accent);
-  stroke-width: 1.5;
-}
-
-.rv-platform-circuit {
-  stroke: var(--rv-accent);
-  stroke-width: 1.5;
-  stroke-dasharray: 6 6;
-  animation: rvCircuitFlow 2.8s linear infinite;
-}
-
-.rv-platform-code {
-  stroke: var(--rv-accent-pale);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-.rv-platform-dot {
-  fill: var(--rv-accent);
-  animation: rvPulseDot 1.6s ease-in-out infinite;
-}
-
-.rv-platform-layer {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.rv-platform-layer-bottom {
-  transform: translateY(96px);
-}
-
-.rv-platform-layer-middle {
-  transform: translateY(48px);
-}
-
-.rv-platform-layer-top {
-  transform: translateY(0);
-}
-
-/* Expansion on hover */
-.rv-service-card-featured:hover .rv-platform-layer-bottom {
-  transform: translateY(118px);
-}
-
-.rv-service-card-featured:hover .rv-platform-layer-middle {
-  transform: translateY(58px);
-}
-
-.rv-service-card-featured:hover .rv-platform-layer-top {
-  transform: translateY(-8px);
-}
-
-.rv-service-card-featured:hover .rv-platform-shadow {
-  transform: scale(0.85);
-  opacity: 0.3;
-}
-
-@keyframes rvCircuitFlow {
-  0% { stroke-dashoffset: 24; }
-  100% { stroke-dashoffset: 0; }
-}
-
-@keyframes rvPulseDot {
-  0%, 100% { r: 3; fill: var(--rv-accent); }
-  50% { r: 5; fill: var(--rv-accent-soft); }
-}
-
-/* --------------------------------------------------------------------------
-   9. Dual-Lane Infinite Marquee (.rv-clients)
+   7. Dual-Lane Infinite Tech Stack Marquee (.rv-clients)
    -------------------------------------------------------------------------- */
 .rv-clients {
   position: relative;
@@ -996,6 +583,7 @@
   padding-top: 3.5rem;
   padding-bottom: 3.5rem;
   background-color: var(--rv-bg);
+  border-top: 1px solid var(--rv-border);
   border-bottom: 1px solid var(--rv-border);
 }
 
@@ -1029,12 +617,12 @@
   align-items: center;
   gap: 3rem;
   flex-shrink: 0;
-  animation: rvMarqueeLeft 28s linear infinite;
+  animation: rvMarqueeLeft 30s linear infinite;
   will-change: transform;
 }
 
 .rv-clients-lane.rv-reverse .rv-clients-track {
-  animation: rvMarqueeRight 28s linear infinite;
+  animation: rvMarqueeRight 30s linear infinite;
 }
 
 .rv-clients:hover .rv-clients-track {
@@ -1044,7 +632,7 @@
 .rv-marquee-item {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.85rem;
   font-family: var(--rv-font-condensed);
   font-size: 1.15rem;
   font-weight: 600;
@@ -1055,20 +643,22 @@
 }
 
 .rv-marquee-item img {
-  height: 24px;
+  height: 22px;
   width: auto;
   object-fit: contain;
-  opacity: 0.75;
-  transition: opacity 0.2s ease;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .rv-marquee-item:hover img {
   opacity: 1;
+  transform: scale(1.1);
 }
 
 .rv-marquee-diamond {
   color: var(--rv-accent);
   font-size: 0.75rem;
+  margin-left: 0.5rem;
 }
 
 @keyframes rvMarqueeLeft {
@@ -1082,105 +672,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   10. Pinned Horizontal Scroll Insights (.rv-pin-spacer)
-   -------------------------------------------------------------------------- */
-.rv-pin-spacer {
-  position: relative;
-  width: 100%;
-}
-
-.rv-insights-scroll {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  padding-top: clamp(4rem, 8vh, 6rem);
-  padding-bottom: clamp(4rem, 8vh, 6rem);
-}
-
-.rv-insights-track {
-  display: flex;
-  gap: 2rem;
-  will-change: transform;
-  padding-left: clamp(1.25rem, 3.5vw, 2.75rem);
-  padding-right: clamp(1.25rem, 3.5vw, 2.75rem);
-}
-
-.rv-insight-panel {
-  flex: 0 0 clamp(320px, 78vw, 840px);
-  background-color: var(--rv-surface);
-  border: 1px solid var(--rv-border);
-  border-radius: var(--rv-radius);
-  padding: clamp(2rem, 4vw, 3.5rem);
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.rv-service-number {
-  font-family: var(--rv-font-condensed);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--rv-accent);
-  margin-bottom: 1.25rem;
-}
-
-.rv-insight-copy h2 {
-  font-family: var(--rv-font-display);
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--rv-ink);
-  margin: 0 0 1rem 0;
-}
-
-.rv-insight-copy h2 span {
-  color: var(--rv-accent);
-}
-
-.rv-insight-copy h3 {
-  font-family: var(--rv-font-condensed);
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--rv-ink-muted);
-  margin: 0 0 1rem 0;
-}
-
-.rv-insight-copy p {
-  font-family: var(--rv-font-body);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--rv-ink-muted);
-  max-width: 60ch;
-  margin: 0 0 2rem 0;
-}
-
-.rv-insight-diagram {
-  width: 100%;
-  max-width: 480px;
-  margin-top: 1rem;
-}
-
-.rv-source-line {
-  font-family: var(--rv-font-body);
-  font-size: 0.8125rem;
-  color: var(--rv-ink-faint);
-  margin-top: 1.5rem;
-}
-
-.rv-source-line a {
-  color: var(--rv-accent);
-  text-decoration: none;
-}
-
-/* --------------------------------------------------------------------------
-   11. 4-Step Interactive Process Timeline (.rv-process)
+   8. 4-Step Interactive Process Timeline (.rv-process)
    -------------------------------------------------------------------------- */
 .rv-process {
   position: relative;
@@ -1307,7 +799,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   12. Full-Bleed Cover Image (.rv-cover-image)
+   9. Full-Bleed Cover Image (.rv-cover-image)
    -------------------------------------------------------------------------- */
 .rv-cover-image {
   position: relative;
@@ -1329,7 +821,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   13. Architectural Footer (.rv-footer)
+   10. Minimal Architectural Footer (.rv-footer)
    -------------------------------------------------------------------------- */
 .rv-footer {
   background-color: var(--rv-footer);
@@ -1346,7 +838,7 @@
   line-height: 1.1;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  margin-bottom: 3.5rem;
+  margin: 0;
 }
 
 .rv-footer-lead a {
@@ -1364,84 +856,13 @@
   color: var(--rv-accent);
 }
 
-.rv-footer-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  margin-bottom: 3.5rem;
-}
-
-@media (min-width: 768px) {
-  .rv-footer-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.rv-footer-eyebrow {
-  font-family: var(--rv-font-condensed);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--rv-accent);
-  display: block;
-  margin-bottom: 1rem;
-}
-
-.rv-footer-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.rv-footer-nav a,
-.rv-footer-grid p,
-.rv-footer-grid a {
-  font-family: var(--rv-font-body);
-  font-size: 0.9375rem;
-  color: var(--rv-ink-muted);
-  text-decoration: none;
-  transition: color 0.2s ease;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.rv-footer-nav a:hover,
-.rv-footer-grid a:hover {
-  color: var(--rv-accent);
-}
-
-.rv-footer-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--rv-border);
-  align-items: center;
-  justify-content: space-between;
-}
-
-@media (min-width: 768px) {
-  .rv-footer-bottom {
-    flex-direction: row;
-  }
-}
-
-.rv-footer-bottom span {
-  font-family: var(--rv-font-body);
-  font-size: 0.8125rem;
-  color: var(--rv-ink-faint);
-}
-
 /* --------------------------------------------------------------------------
-   14. Accessibility (prefers-reduced-motion: reduce)
+   11. Accessibility (prefers-reduced-motion: reduce)
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .rv-btn-label,
-  .rv-btn-underline::after,
   .rv-project-media img,
-  .rv-platform-motion,
-  .rv-platform-layer,
+  .rv-project-card,
   .rv-cover-image img {
     transition: none !important;
     animation: none !important;
