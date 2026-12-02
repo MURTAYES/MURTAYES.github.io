@@ -137,20 +137,11 @@
     // --------------------------------------------------------------------------
     var BODY_DARK_CLASS = "is-dark";
 
-    // #canvas follows #building and should stay dark too
-    var canvasSection = document.getElementById("canvas");
-
     function updateThemeOnScroll() {
       var rect = section.getBoundingClientRect();
       var vh = window.innerHeight || document.documentElement.clientHeight;
 
-      // Use combined bottom of #building + #canvas for exit ramp
-      // so dark zone extends through both sections
       var darkBottom = rect.bottom;
-      if (canvasSection) {
-        var cRect = canvasSection.getBoundingClientRect();
-        darkBottom = Math.max(rect.bottom, cRect.bottom);
-      }
 
       // 1. Enter from bottom: darkens as #building scrolls up into viewport
       var enterStart = vh * 0.90;
